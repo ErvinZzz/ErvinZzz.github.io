@@ -25,6 +25,23 @@
 </head>
 
 <body>
+  <!-- The lens. A small pre-baked noise texture, stretched across the element,
+       drives a displacement map, so the backdrop bends as it passes through
+       the glass. Baking the noise rather than generating it with feTurbulence
+       turns per-pixel Perlin noise into a single texture fetch, which is what
+       makes this cheap enough to sit on six panels. The CSS mask confines the
+       result to the rim, where refraction belongs. Browsers that cannot
+       reference an SVG filter from backdrop-filter drop the declaration and
+       show an undistorted rim. -->
+  <svg class="filters" aria-hidden="true" focusable="false" width="0" height="0">
+    <defs>
+      <filter id="lens" x="-4%" y="-4%" width="108%" height="108%" color-interpolation-filters="sRGB">
+        <feImage href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAACXBIWXMAAAABAAAAAQBPJcTWAAAD/ElEQVR4nOVa2ZbbIAzFhD9uX/vnMYxAtswqFoMznbmnp2M7AaSrBaF4+/P3n5ICsG3mpTa4UErC9SbtNcJoI4Q0xmgLwUBK+AfDYazGGV5w500Fz/HPS1wPd2FwNCy0a1gGltpwLaPtBdy+4Ro+cJL4Kyp13sLCICr855Y3uLadXZtIRF6HGiTqcAp9PSfp3XdMdnAKhX+AcuEocWoI4Ox10gYXuzWCBiYBFRMMQqaPaB2gnxlpFQDprd2lkcc8GpVB0wMlkQ528h4tYIbQizLiIv34KfrqqcYhjDg8OVGApMd79B/PccGVZXbkRND87sKPvY18CZTKjlVSXnyQ/5wPcIzV4WW9ts8IPvE8Bcg9kyre121sPUXc+/7jFraDIFck0TYTe8B9BnwACApiISj9mSt8nTWdDocR3t4ytXR0Zht9TRgJnYge0I8J1PcoTgHyozDaYsCnpmHSCHuO3ZByuzxI3zUtQoW3JJxG+oF2vcdjNhcHTBDYfWg7MljKSCo6SV/dKPMKeNunncUtaVB6BHpRL/EpGNFFmBZoA25SgAcZwSrWn0/JCL6vX5+G0mfpxyKiNL+SYV56sTHQiSOOsxnG9/hIepf+W1G3gA9QrycRZREn8pu1CcbAMSmfghoBAkmZKRYcin4faZFqVdoo+iwwBbz05D8tESy8anSi6/uQdACInKfEfS98C1yJEvIm5dBvjg+40Fz8PgVcObRCkkH8Pgt8N6jcphPXbZCR9qQmLSGccLm3VSwA+wPuO64gvQntbwVUkN/s03zAhYiUKXhYgboR4IyO1YRTc8Z5YAUmGmGpAlnXnhwJMxXIFtGl1hAZIXu8bu9hcgoMl6jZgW4LRx0OI0SOREagMCgMD6CqgnrL3D3Xpzqcoo/3jMdcqFWT9IgXEXk/mmfGAJBYPEvWMGyE/78Weni90tn8VgxQJ3A6sq1Fh7g90TJV9vmYBSq/YZUYiYQoteUWNrYGwLcWxZTGVnFtR6Rn5Y4fD4N5yq3F9sZWCUstIHPl0PhPAVk8nIXqva3BztyTmEi/WKFA2Nxd31pkm8nLkZW+Ky894ELSrz2j5BOhawdArFIg3MsWWviTxdyU10Z+ZjU6uONWMTeBIj5ggdIvqn4E0y72rrlZRYEVnPHore1ae6P3sYiLhS7EnJN4/+nC0zEw/ZW7tQpcr62w/kP0o3pRHcq8KCFIAbfStOzp11fMOxHHF0LpezHZAr2toVR69hiQmfq5GEjpr3Jf3QQEKtBcUXf0RqtzZqUv0c+89Kji7+HrxsLIU9YpW0Fp922RnsdCF+JeqnP0836P/sOnIOFOZOMd2SxKE5YaJ2PEE4oW0Lt44IWVkvQt4Yv4Aivwxg7/4j5CAAAAAElFTkSuQmCC" preserveAspectRatio="none" result="map"/>
+        <feDisplacementMap in="SourceGraphic" in2="map" scale="26" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </defs>
+  </svg>
+
   <main class="page">
 
     <header class="hero glass reveal" style="--i:0">
@@ -51,7 +68,7 @@
       <div class="section-head reveal" style="--i:1">
         <h2 id="research-heading">Research</h2>
         <p>
-          I'm interested in the intersection of computer vision, deep learning, generative AI, and robotics.
+          I'm interested in the intersection of computer vision, deep learning, agentic AI, and robotics.
         </p>
       </div>
 
@@ -75,7 +92,7 @@
           </p>
           <p class="venue"><span class="tag"><em>CoRL</em> 2026</span></p>
           <p class="desc">
-            Realistic Gaze Transformer (RGT), a Transformer-VAE framework that learns full-head gaze dynamics, including head rotations and eyelid movements, from human motion capture data.
+            Realistic Gaze Transformer (RGT), a Transformer-VAE framework that learns expressive full-head gaze dynamics from human motion.
           </p>
         </div>
       </article>
@@ -101,7 +118,7 @@
             <a href="https://arxiv.org/abs/2412.05507">arXiv</a>
           </p>
           <p class="desc">
-            An unsupervised approach for understanding robot motion and constructing description files for unseen robots from point cloud frames.
+            An unsupervised approach for understanding articulated motion and constructing description files for unseen articulated objects from 4D point cloud.
           </p>
         </div>
       </article>
@@ -127,7 +144,7 @@
             <a href="https://arxiv.org/abs/2402.03762">arXiv</a>
           </p>
           <p class="desc">
-            Monocular SLAM with metric depth estimation and Gaussian-based unbounded scene representation.
+            Neural Monocular SLAM enhanced with metric depth estimation and Gaussian-based unbounded scene representation.
           </p>
         </div>
       </article>
@@ -244,13 +261,24 @@
     // (pixel-identical to the original GIFs) and need no script.
     document.addEventListener('touchstart', function () {}, { passive: true });
 
-    // Specular glint that follows the pointer across each glass surface.
+    // Specular glint that follows the pointer. Pointer events fire faster
+    // than the display refreshes, and each write repaints a gradient sitting
+    // over a filtered backdrop, so coalesce to one write per frame.
     if (window.matchMedia('(hover: hover)').matches) {
+      var pending = null;
+      var flush = function () {
+        if (pending) {
+          pending.el.style.setProperty('--mx', pending.x + 'px');
+          pending.el.style.setProperty('--my', pending.y + 'px');
+          pending = null;
+        }
+      };
       document.querySelectorAll('.glass').forEach(function (el) {
         el.addEventListener('pointermove', function (e) {
           var r = el.getBoundingClientRect();
-          el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-          el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+          var queued = pending !== null;
+          pending = { el: el, x: e.clientX - r.left, y: e.clientY - r.top };
+          if (!queued) requestAnimationFrame(flush);
         }, { passive: true });
       });
     }

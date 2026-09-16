@@ -79,10 +79,22 @@
 :root {
   --font: 'Lato', -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Roboto, Arial, sans-serif;
   --text: #1d1d1f;
-  --text-2: #6e6e73;
-  --text-3: #86868b;
+  /* Secondary text is a slate ramp in the page's own hue rather than a neutral
+     grey, so the type sits in the same light as the wallpaper and the glass.
+     -2 carries the author line, -3 the descriptions below it: the half-step
+     between them is what separates the two when you scan a card. */
+  --text-2: #4e5766;
+  --text-3: #626a78;
   --link: #0066cc;
   --link-hover: #0077ed;
+  /* Co-author links. Muted enough that a nine-name list stays calm, blue
+     enough to read as clickable, and clearly apart from the action chips. */
+  --author-link: #4f6b8f;
+  /* The venue badge stays out of the blue family on purpose: blue on this page
+     means "you can click this", and a venue is a fact, not an action. */
+  --venue-ink: #333e4f;
+  --venue-fill: rgba(32, 48, 78, 0.075);
+  --venue-edge: rgba(32, 48, 78, 0.07);
   --bg: #eef2f8;
   --glass-tint: rgba(255, 255, 255, 0.42);
   --radius: 28px;
@@ -95,6 +107,11 @@
     0 1px 1px rgba(20, 30, 50, 0.03),
     0 12px 32px -8px rgba(20, 30, 50, 0.16),
     0 36px 64px -28px rgba(20, 30, 50, 0.24);
+  /* Both chip rows share one geometry, and each is pulled left by its own
+     padding so the text inside lines up with the title and authors above
+     rather than sitting a few pixels inboard of them. */
+  --chip-pad: 11px;
+  --chip-pull: -11px;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --spring: cubic-bezier(0.34, 1.3, 0.64, 1);
 }
@@ -107,6 +124,7 @@ html {
 }
 
 body {
+  position: relative;
   margin: 0;
   font: 15px/1.5 var(--font);
   color: var(--text);
@@ -116,20 +134,30 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-/* One hue, tonal wallpaper: soft lights and deeper blues of the same hue,
-   so the glass has something to refract. Fixed and static: painted once. */
+/* One hue, tonal wallpaper. Glass can only show refraction if there is
+   structure behind it to bend, so these shapes have defined falloffs rather
+   than washing evenly into each other.
+
+   Deliberately absolute rather than fixed. A fixed wallpaper stays put while
+   the panels slide over it, so what sits behind every panel changes on every
+   scrolled frame and each backdrop has to be filtered again. Letting it scroll
+   with the page keeps each panel's backdrop identical while scrolling, which
+   is what lets the browser reuse the filtered result instead of recomputing
+   six of them per frame. */
 body::before {
   content: "";
-  position: fixed;
+  position: absolute;
   inset: 0;
+  min-height: 100vh;
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(55% 45% at 22% 8%, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0) 70%),
-    radial-gradient(45% 40% at 85% 25%, hsl(216 70% 78% / 0.75) 0%, hsl(216 70% 78% / 0) 70%),
-    radial-gradient(60% 50% at 70% 95%, hsl(216 60% 70% / 0.55) 0%, hsl(216 60% 70% / 0) 70%),
-    radial-gradient(40% 35% at 5% 75%, hsl(216 65% 82% / 0.7) 0%, hsl(216 65% 82% / 0) 70%),
-    linear-gradient(180deg, #f2f5fa 0%, #e4eaf4 100%);
+    radial-gradient(38% 30% at 20% 6%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.5) 45%, rgba(255, 255, 255, 0) 72%),
+    radial-gradient(34% 30% at 88% 18%, hsl(216 72% 74%) 0%, hsl(216 72% 74% / 0.45) 42%, hsl(216 72% 74% / 0) 70%),
+    radial-gradient(30% 26% at 62% 52%, hsl(216 66% 80%) 0%, hsl(216 66% 80% / 0.4) 44%, hsl(216 66% 80% / 0) 72%),
+    radial-gradient(44% 38% at 78% 96%, hsl(216 58% 66%) 0%, hsl(216 58% 66% / 0.42) 45%, hsl(216 58% 66% / 0) 72%),
+    radial-gradient(34% 30% at 2% 72%, hsl(216 70% 78%) 0%, hsl(216 70% 78% / 0.45) 44%, hsl(216 70% 78% / 0) 72%),
+    linear-gradient(165deg, #f4f7fb 0%, #dfe7f3 55%, #d6e0f0 100%);
 }
 
 a {
@@ -194,7 +222,7 @@ h2 {
 .section-head p {
   margin-top: 6px;
   font-size: 16px;
-  color: var(--text-2);
+  color: var(--text-3);
 }
 
 /* ------------------------------------------------------------------
@@ -203,21 +231,25 @@ h2 {
 .glass {
   position: relative;
   isolation: isolate;
-  background: var(--glass-tint);
-  -webkit-backdrop-filter: blur(28px) saturate(1.7);
-  backdrop-filter: blur(28px) saturate(1.7);
+  background: rgba(255, 255, 255, 0.14);
+  -webkit-backdrop-filter: blur(11px) saturate(1.9) brightness(1.04);
+  backdrop-filter: blur(11px) saturate(1.9) brightness(1.04);
   border-radius: var(--radius);
   corner-shape: squircle;
   box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.45),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.35),
-    inset 0 0 40px rgba(255, 255, 255, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.22),
+    inset 0 -22px 40px -26px rgba(28, 44, 74, 0.28),
     var(--shadow);
 }
 
-/* Rim light: brightest at the top-left edge, a softer reflection at the
-   bottom-right, as on a lit slab of glass. Drawn as a 1.5px ring. */
+/* The lens. A band hugging the rim carries the displacement filter, so the
+   backdrop bends as it passes through the edge and stays clear through the
+   middle, the way light behaves in a thick slab of glass. The four-gradient
+   mask feathers the band inward, so there is no seam where bending stops,
+   and doubles up in the corners, where a real lens distorts most. The same
+   band carries the directional rim light: bright where the light source is
+   (upper left), with a weaker bounce on the opposite edge. */
 .glass::before {
   content: "";
   position: absolute;
@@ -225,20 +257,28 @@ h2 {
   z-index: -1;
   border-radius: inherit;
   corner-shape: inherit;
-  padding: 1.5px;
   pointer-events: none;
-  background: conic-gradient(from 0deg at 50% 50%,
-    rgba(255, 255, 255, 0.6) 0deg,
-    rgba(255, 255, 255, 0.2) 60deg,
-    rgba(255, 255, 255, 0.55) 135deg,
-    rgba(255, 255, 255, 0.15) 210deg,
-    rgba(255, 255, 255, 0.35) 270deg,
-    rgba(255, 255, 255, 0.95) 315deg,
-    rgba(255, 255, 255, 0.6) 360deg);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  mask-composite: exclude;
+  -webkit-backdrop-filter: url(#lens);
+  backdrop-filter: url(#lens);
+  background: linear-gradient(145deg,
+    rgba(255, 255, 255, 0.5) 0%,
+    rgba(255, 255, 255, 0.08) 24%,
+    rgba(255, 255, 255, 0) 48%,
+    rgba(255, 255, 255, 0.07) 72%,
+    rgba(255, 255, 255, 0.34) 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.55);
+  -webkit-mask:
+    linear-gradient(to bottom, #000 0, transparent 24px),
+    linear-gradient(to top, #000 0, transparent 24px),
+    linear-gradient(to right, #000 0, transparent 24px),
+    linear-gradient(to left, #000 0, transparent 24px);
+  mask:
+    linear-gradient(to bottom, #000 0, transparent 24px),
+    linear-gradient(to top, #000 0, transparent 24px),
+    linear-gradient(to right, #000 0, transparent 24px),
+    linear-gradient(to left, #000 0, transparent 24px);
+  -webkit-mask-composite: source-over;
+  mask-composite: add;
 }
 
 /* Specular glint that follows the pointer (position set from a tiny script). */
@@ -250,9 +290,9 @@ h2 {
   border-radius: inherit;
   corner-shape: inherit;
   pointer-events: none;
-  background: radial-gradient(280px circle at var(--mx, 30%) var(--my, 0%),
-    rgba(255, 255, 255, 0.32),
-    rgba(255, 255, 255, 0) 60%);
+  background: radial-gradient(240px circle at var(--mx, 30%) var(--my, 0%),
+    rgba(255, 255, 255, 0.28),
+    rgba(255, 255, 255, 0) 62%);
   opacity: 0;
   transition: opacity 0.5s var(--ease);
 }
@@ -261,9 +301,14 @@ h2 {
   opacity: 1;
 }
 
+/* Without a backdrop there is nothing to bend, so fall back to a solid pane. */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .glass {
-    background: rgba(255, 255, 255, 0.84);
+    background: rgba(255, 255, 255, 0.86);
+  }
+
+  .glass::before {
+    background: none;
   }
 }
 
@@ -276,13 +321,8 @@ h2 {
 /* Hover: a small lift with a hint of spring. Material stays the same. */
 @media (hover: hover) {
   .card:hover {
-    transform: translateY(-2px) scale(1.006);
-    box-shadow:
-      inset 0 0 0 1px rgba(255, 255, 255, 0.5),
-      inset 0 1px 0 rgba(255, 255, 255, 0.95),
-      inset 0 -1px 0 rgba(255, 255, 255, 0.35),
-      inset 0 0 40px rgba(255, 255, 255, 0.28),
-      var(--shadow-hover);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
   }
 }
 
@@ -322,9 +362,10 @@ h2 {
   font-size: 14px;
   font-weight: 700;
   color: var(--link);
-  background: rgba(255, 255, 255, 0.5);
-  -webkit-backdrop-filter: blur(16px) saturate(1.6);
-  backdrop-filter: blur(16px) saturate(1.6);
+  /* No backdrop-filter here on purpose: these sit on glass that is already
+     frosted, so a nested filter would cost a second backdrop pass per pill
+     for no visible gain. */
+  background: rgba(255, 255, 255, 0.55);
   box-shadow:
     inset 0 0 0 1px rgba(255, 255, 255, 0.7),
     inset 0 1px 0 rgba(255, 255, 255, 0.95),
@@ -483,7 +524,7 @@ h2 {
 }
 
 .authors a {
-  color: var(--text-2);
+  color: var(--author-link);
 }
 
 .authors a:hover {
@@ -499,19 +540,21 @@ h2 {
   margin-top: 8px;
   font-size: 14px;
   line-height: 1.9;
-  color: var(--text-2);
+  color: var(--text-3);
 }
 
 /* Conference / journal name and year as one bold tag. box-decoration-break
    keeps the capsule shape on each line if a long journal name wraps. */
 .venue .tag {
-  padding: 3px 10px;
+  margin-left: var(--chip-pull);
+  padding: 4px var(--chip-pad);
   border-radius: 999px;
   font-weight: 700;
   font-size: 13px;
-  color: var(--text);
-  background: rgba(20, 30, 50, 0.07);
-  box-shadow: inset 0 0 0 1px rgba(20, 30, 50, 0.05);
+  line-height: 20px;
+  color: var(--venue-ink);
+  background: var(--venue-fill);
+  box-shadow: inset 0 0 0 1px var(--venue-edge);
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
@@ -525,13 +568,14 @@ h2 {
   flex-wrap: wrap;
   gap: 8px;
   margin-top: 10px;
+  margin-left: var(--chip-pull);
 }
 
 .pub-links a {
   display: inline-flex;
   align-items: center;
   height: 28px;
-  padding: 0 13px;
+  padding: 0 var(--chip-pad);
   border-radius: 999px;
   font-size: 13px;
   font-weight: 700;
@@ -555,7 +599,7 @@ h2 {
 .desc {
   margin-top: 10px;
   font-size: 14.5px;
-  color: var(--text-2);
+  color: var(--text-3);
 }
 
 /* ------------------------------------------------------------------
@@ -633,6 +677,7 @@ h2 {
 @media (max-width: 720px) {
   :root {
     --radius: 24px;
+    --chip-pull: 0px;
   }
 
   h1 {
