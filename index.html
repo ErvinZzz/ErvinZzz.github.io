@@ -29,7 +29,7 @@
        drives a displacement map, so the backdrop bends as it passes through
        the glass. Baking the noise rather than generating it with feTurbulence
        turns per-pixel Perlin noise into a single texture fetch, which is what
-       makes this cheap enough to sit on six panels. The CSS mask confines the
+       makes this cheap. The CSS mask confines the
        result to the rim, where refraction belongs. Browsers that cannot
        reference an SVG filter from backdrop-filter drop the declaration and
        show an undistorted rim. -->
@@ -44,13 +44,13 @@
 
   <main class="page">
 
-    <header class="hero glass reveal" style="--i:0">
+    <header class="hero reveal" style="--i:0">
       <div class="hero-text">
         <h1>Lechen Zhang</h1>
         <p class="bio">
           I'm a first year Robotics PhD student at <a href="https://mbzuai.ac.ae/">MBZUAI</a>. Prior to that, I was a graduate research assistant in the <a href="https://www.creativemachineslab.com/">Creative Machines Lab</a> at <a href="https://www.columbia.edu/">Columbia University</a> under Professor <a href="https://www.hodlipson.com/">Hod Lipson</a>.
         </p>
-        <nav class="links" aria-label="Profiles">
+        <nav class="links glass" aria-label="Profiles">
           <a class="pill" href="mailto:lechen.zhang@columbia.edu">Email</a>
           <!-- <a class="pill" href="data/cv.pdf">CV</a> -->
           <a class="pill" href="https://scholar.google.com/citations?user=8ETNwBsAAAAJ&amp;hl=en">Scholar</a>
@@ -72,7 +72,7 @@
         </p>
       </div>
 
-      <article class="pub glass card reveal" style="--i:2">
+      <article class="pub surface card reveal" style="--i:2">
         <div class="media">
           <img src="images/bsp.webp" width="720" height="540" alt="" decoding="async">
           <img class="alt" src="images/bsp-hover.webp" width="800" height="600" alt="" aria-hidden="true" fetchpriority="low" decoding="async">
@@ -98,7 +98,7 @@
         </div>
       </article>
 
-      <article class="pub glass card reveal" style="--i:3">
+      <article class="pub surface card reveal" style="--i:3">
         <div class="media">
           <img src="images/gaze.webp" width="720" height="541" alt="" decoding="async">
           <img class="alt" src="images/gaze-hover.webp" width="800" height="601" alt="" aria-hidden="true" fetchpriority="low" decoding="async">
@@ -123,7 +123,7 @@
         </div>
       </article>
 
-      <article class="pub glass card reveal" style="--i:4">
+      <article class="pub surface card reveal" style="--i:4">
         <div class="media">
           <img src="images/au.webp" width="720" height="539" alt="" decoding="async">
           <img class="alt" src="images/au-hover.webp" width="800" height="600" alt="" aria-hidden="true" fetchpriority="low" decoding="async">
@@ -150,7 +150,7 @@
         </div>
       </article>
 
-      <article class="pub glass card reveal" style="--i:5">
+      <article class="pub surface card reveal" style="--i:5">
         <div class="media">
           <img src="images/mod.webp" width="720" height="542" alt="" loading="lazy" decoding="async">
           <img class="alt" src="images/modrgb.webp" width="720" height="542" alt="" aria-hidden="true" loading="lazy" decoding="async">
@@ -177,7 +177,7 @@
       </article>
 
       <!-- Hidden: ICRA 2024 workshop paper. Remove this comment wrapper to show it again.
-      <article class="pub glass card reveal" style="--i:5">
+      <article class="pub surface card reveal" style="--i:5">
         <div class="media">
           <img src="images/ea.webp" width="720" height="540" alt="" decoding="async">
           <img class="alt" src="images/ea-hover.webp" width="800" height="601" alt="" aria-hidden="true" fetchpriority="low" decoding="async">
@@ -202,7 +202,7 @@
       <div class="section-head reveal" style="--i:5">
         <h2 id="service-heading">Academic Service</h2>
       </div>
-      <div class="glass card reveal" style="--i:6">
+      <div class="surface card reveal" style="--i:6">
         <ul class="service">
           <li><span class="venue-name">NeurIPS</span><span class="role">Reviewer, 2026–</span></li>
           <li><span class="venue-name">AAAI</span><span class="role">Reviewer, 2025–</span></li>
@@ -217,7 +217,7 @@
         <h2 id="projects-heading">Projects</h2>
       </div>
 
-      <article class="pub glass card reveal">
+      <article class="pub surface card reveal">
         <div class="media">
           <img src="images/axial.png" alt="" loading="lazy" decoding="async">
           <img class="alt" src="images/mixed.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
@@ -233,7 +233,7 @@
         </div>
       </article>
 
-      <article class="pub glass card reveal">
+      <article class="pub surface card reveal">
         <div class="media">
           <img src="images/link.png" alt="" loading="lazy" decoding="async">
           <img class="alt" src="images/link.gif" alt="" aria-hidden="true" loading="lazy" decoding="async">
@@ -245,7 +245,7 @@
         </div>
       </article>
 
-      <article class="pub glass card reveal">
+      <article class="pub surface card reveal">
         <div class="media">
           <img src="images/snerg.png" alt="" loading="lazy" decoding="async">
           <img class="alt" src="images/oursd.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
@@ -257,7 +257,7 @@
         </div>
       </article>
 
-      <article class="pub glass card reveal">
+      <article class="pub surface card reveal">
         <div class="media">
           <img src="images/bim.png" alt="" loading="lazy" decoding="async">
           <img class="alt" src="images/mapping.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
