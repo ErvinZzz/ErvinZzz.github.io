@@ -42,7 +42,7 @@ This folder starts with `_`, so GitHub Pages (Jekyll) does not publish it on the
 - **P2** `<title>` carries real search terms. Homepage: name plus role. Paper page: the full paper title.
 - **P3** The meta description is 50–200 characters and says the point in plain words.
 - **P4** `<link rel="canonical">` equals the page's own URL.
-- **P5** Includes `og:title`, `og:description`, `og:url`, `og:image` (a JPG/PNG, 1200×630) and `twitter:card`, so shared links show a preview.
+- **P5** Includes `og:title`, `og:description`, `og:url`, `og:image` and `twitter:card`, so shared links show a preview. Paper pages use a 1200×630 JPG/PNG with `summary_large_image`. The homepage uses the square portrait `images/og.jpg` (640×640) with `summary`, because a wide card would crop it.
 - **P6** Includes JSON-LD: `Person` on the homepage (with `sameAs` profile links) and `ScholarlyArticle` on paper pages (with `sameAs` → arXiv).
 - **P7** No link points back to the page it sits on, e.g. a paper title linking to the homepage.
 - **P8** Every file the page references exists.
@@ -58,7 +58,7 @@ This folder starts with `_`, so GitHub Pages (Jekyll) does not publish it on the
 - **H1** arXiv: the project URL goes in the Comments field at submission. If it is missing, add it at the next replacement.
 - **H2** Hugging Face Papers: a page for the arXiv ID, with the code and project page linked.
 - The code repo README links the paper, the project page and the BibTeX, and the repo has a `CITATION.cff`.
-- Google Scholar, Semantic Scholar, ORCID and OpenReview profiles claim the paper.
+- Google Scholar, Semantic Scholar, ORCID (https://orcid.org/0009-0004-8473-8025) and OpenReview profiles claim the paper. ORCID: Add works → Search & link → DataCite finds arXiv papers by their 10.48550 DOI.
 - Google Search Console and Bing Webmaster Tools are verified for the domain (one Domain property covers every page).
 
 ### Never
@@ -78,16 +78,17 @@ Homepage (inside `<head>`; P2–P6):
 <title>Lechen Zhang – Robotics PhD Student, MBZUAI</title>
 <meta name="description" content="…">
 <link rel="canonical" href="https://www.lechen-zhang.com/">
-<meta property="og:type" content="profile">
+<meta property="og:type" content="website">
 <meta property="og:title" content="…"><meta property="og:description" content="…">
 <meta property="og:url" content="https://www.lechen-zhang.com/">
-<meta property="og:image" content="https://www.lechen-zhang.com/images/og.jpg">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://www.lechen-zhang.com/images/og.jpg">  <!-- square portrait -->
+<meta name="twitter:card" content="summary">
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "Person", "name": "Lechen Zhang",
  "url": "https://www.lechen-zhang.com/", "jobTitle": "PhD Student",
  "affiliation": {"@type": "CollegeOrUniversity", "name": "Mohamed bin Zayed University of Artificial Intelligence"},
- "sameAs": ["<Google Scholar>", "<GitHub>", "<LinkedIn>", "<ORCID>"]}
+ "sameAs": ["https://orcid.org/0009-0004-8473-8025", "https://scholar.google.com/citations?user=8ETNwBsAAAAJ",
+            "https://github.com/ErvinZzz", "https://www.linkedin.com/in/lechenzhang/"]}
 </script>
 ```
 
@@ -117,11 +118,11 @@ Paper project page (P2–P6, A1):
 
 | # | Step | Repo | Checks | Status |
 |---|---|---|---|---|
-| 0 | This runbook and the checker | homepage | – | in progress |
-| 1 | `robots.txt` + `sitemap.xml` | homepage | S1, S2 | in progress |
-| 2 | Homepage head: title, canonical, Twitter card, Person JSON-LD | homepage | P2, P4–P6 | todo |
+| 0 | This runbook and the checker | homepage | – | ready, awaiting push |
+| 1 | `robots.txt` + `sitemap.xml` | homepage | S1, S2 | ready, awaiting push |
+| 2 | Homepage head: title, canonical, Twitter card, Person JSON-LD (with ORCID) | homepage | P2, P4–P6 | ready, awaiting push |
 | 3 | Homepage content: Eye, Robot link; hover previews load on hover | homepage | P7, P9 | todo |
 | 4 | BSP head: full title, canonical, OG/Twitter + og.jpg, citation_*, ScholarlyArticle | BSP | P2, P4–P6, A1 | todo |
 | 5 | BSP abstract section | BSP | A2 | todo |
-| 6 | Owner accounts: Search Console + Bing, HF Papers, arXiv Comments at next replacement | – | H1, H2 | todo |
+| 6 | Owner accounts: Search Console + Bing, HF Papers, arXiv Comments at next replacement, ORCID works (BSP, Eye, Robot) | – | H1, H2 | todo |
 | 7 | Cleanup: unused images (~21 MB), `.DS_Store`, `.gitignore` | homepage | – | todo |
