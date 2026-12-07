@@ -152,5 +152,7 @@ Lossy or video versions only from the original (pre-GIF) footage, and only after
 | 3c | Homepage: hover previews load right after the page has loaded (owner's option 2; same files, no quality change) | homepage | P9 | done 12-07 (3736675) |
 | 4 | BSP head: full title, canonical, OG/Twitter + og.jpg (1200×630, page font/colours), citation_*, ScholarlyArticle (abstract = arXiv, keywords) | BSP | P2, P4–P6, A1 | done 12-07 (BSP e73b3c1) |
 | 5 | BSP abstract: collapsible `<details id="abstract">` under the stat cards (owner's option 1; the full section was removed on 11-28 by choice), opens on #abstract; 9 owner-chosen keywords shown in it and mirrored in JSON-LD | BSP | A2 | done 12-07 (BSP 7496ea6) |
+| 5b | BSP abstract moved: owner found it odd under the stat cards; now a 4th "Abstract" button in the Paper/Code/BibTeX row opens it right under the row (still `id="abstract"`, opens on #abstract, open without JS) | BSP | A2 | done 12-07 (BSP 86046db) |
+| 5c | BSP denoising viewer: owner saw it "stuck" on every visit = the built-in ~1 s stop on iteration 5; stop removed (owner: do not keep any emphasis), end-of-loop button no longer flips to ▶. CPU/network were fine (≈1% main thread, 0.7 MB first screen) | BSP | – | done 12-07 (BSP e0808e7) |
 | 6 | Owner accounts: follow "Listing a paper on outside sites" for BSP (and Eye, Robot, AutoURDF, MoD-SLAM where missing) | – | H1, H2 | guide written 12-07; owner to do |
 | 7 | Cleanup: unused images (~21 MB), `.DS_Store`, `.gitignore` | homepage | – | todo |
