@@ -532,6 +532,13 @@ h2 {
   opacity: 1;
 }
 
+/* Hover previews get their src only once the page has loaded (script in
+   index.html), so they are not part of the initial download. Until then the
+   thumbnail stays in view. */
+.media .alt:not([src]) {
+  visibility: hidden;
+}
+
 .pub-text {
   min-width: 0;
   padding: 4px 8px 4px 0;

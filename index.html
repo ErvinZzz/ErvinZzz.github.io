@@ -102,7 +102,7 @@
       <article class="pub surface card reveal" style="--i:2">
         <div class="media">
           <img src="images/bsp.webp" width="720" height="540" alt="" decoding="async">
-          <img class="alt" src="images/bsp-hover.webp" width="800" height="600" alt="" aria-hidden="true" fetchpriority="low" decoding="async">
+          <img class="alt" data-src="images/bsp-hover.webp" width="800" height="600" alt="" aria-hidden="true" fetchpriority="low" decoding="async">
         </div>
         <div class="pub-text">
           <a class="title" href="https://www.lechen-zhang.com/BSP/">Body Schema Policy: Body as the Vision–Action Interface for Efficient Robot Loco-Manipulation</a>
@@ -128,7 +128,7 @@
       <article class="pub surface card reveal" style="--i:3">
         <div class="media">
           <img src="images/gaze.webp" width="720" height="541" alt="" decoding="async">
-          <img class="alt" src="images/gaze-hover.webp" width="800" height="601" alt="" aria-hidden="true" fetchpriority="low" decoding="async">
+          <img class="alt" data-src="images/gaze-hover.webp" width="800" height="601" alt="" aria-hidden="true" fetchpriority="low" decoding="async">
         </div>
         <div class="pub-text">
           <a class="title" href="https://arxiv.org/abs/2610.19635">Eye, Robot: Learning Expressive Gaze Dynamics From Human Motion Data</a>
@@ -156,7 +156,7 @@
       <article class="pub surface card reveal" style="--i:4">
         <div class="media">
           <img src="images/au.webp" width="720" height="539" alt="" decoding="async">
-          <img class="alt" src="images/au-hover.webp" width="800" height="600" alt="" aria-hidden="true" fetchpriority="low" decoding="async">
+          <img class="alt" data-src="images/au-hover.webp" width="800" height="600" alt="" aria-hidden="true" fetchpriority="low" decoding="async">
         </div>
         <div class="pub-text">
           <a class="title" href="https://cvpr.thecvf.com/virtual/2025/poster/33613">AutoURDF: Unsupervised Robot Modeling from 4D Point Cloud</a>
@@ -210,7 +210,7 @@
       <article class="pub surface card reveal" style="--i:5">
         <div class="media">
           <img src="images/ea.webp" width="720" height="540" alt="" decoding="async">
-          <img class="alt" src="images/ea-hover.webp" width="800" height="601" alt="" aria-hidden="true" fetchpriority="low" decoding="async">
+          <img class="alt" data-src="images/ea-hover.webp" width="800" height="601" alt="" aria-hidden="true" fetchpriority="low" decoding="async">
         </div>
         <div class="pub-text">
           <a class="title" href="https://arxiv.org/abs/2405.00698">Soft Robot Neural Evolution with LLMs Supervision</a>
@@ -315,8 +315,30 @@
   <script>
     // Lets iOS Safari apply :hover on tap, so touch devices can reveal the
     // hover previews too. The previews themselves are lossless animated WebP
-    // (pixel-identical to the original GIFs) and need no script.
+    // (pixel-identical to the original GIFs).
     document.addEventListener('touchstart', function () {}, { passive: true });
+
+    // The hover previews (about 10 MB) are kept out of the initial page load:
+    // each one starts downloading as soon as the page has finished loading,
+    // or straight away if the visitor reaches its card before that.
+    (function () {
+      var previews = Array.prototype.slice.call(document.querySelectorAll('img[data-src]'));
+      var load = function (img) {
+        if (img.dataset.src) {
+          img.src = img.dataset.src;
+          img.removeAttribute('data-src');
+        }
+      };
+      previews.forEach(function (img) {
+        var card = img.closest('.pub') || img.parentNode;
+        ['pointerenter', 'focusin', 'touchstart'].forEach(function (type) {
+          card.addEventListener(type, function () { load(img); }, { once: true, passive: true });
+        });
+      });
+      var loadAll = function () { previews.forEach(load); };
+      if (document.readyState === 'complete') loadAll();
+      else window.addEventListener('load', loadAll);
+    })();
 
     // Specular glint that follows the pointer. Pointer events fire faster
     // than the display refreshes, and each write repaints a gradient sitting

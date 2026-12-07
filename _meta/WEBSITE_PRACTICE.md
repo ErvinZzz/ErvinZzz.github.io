@@ -46,7 +46,7 @@ This folder starts with `_`, so GitHub Pages (Jekyll) does not publish it on the
 - **P6** Includes JSON-LD: `Person` on the homepage (with `sameAs` profile links) and `ScholarlyArticle` on paper pages (with `sameAs` → arXiv).
 - **P7** No link points back to the page it sits on, e.g. a paper title linking to the homepage.
 - **P8** Every file the page references exists.
-- **P9** Images that load before any interaction total ≤ 3 MB. Hover previews and videos load on demand.
+- **P9** Images in the initial page load total ≤ 3 MB. Hover previews use `data-src` and get their `src` from the page script once the page has loaded, or at once when their card is reached; a CSS rule keeps them hidden until then.
 
 ### Paper project pages
 - **A1** Includes `citation_title`, one `citation_author` per author in order, `citation_publication_date` and `citation_pdf_url`. These are what Google Scholar reads. The `<title>` contains the full paper title.
@@ -70,6 +70,28 @@ This folder starts with `_`, so GitHub Pages (Jekyll) does not publish it on the
 2. Fill in the paper head template below, and add the abstract section and the BibTeX block.
 3. Add the page to `sitemap.xml` and `_meta/pages.json`, then run the checker.
 4. Link the page from the homepage card, the arXiv Comments, the code README and Hugging Face Papers.
+5. List the paper on outside sites (next section).
+
+## Listing a paper on outside sites (owner's accounts, once per paper)
+Do these in order: the first ones carry the most weight. `ID` is the arXiv ID, e.g. 2611.22713.
+
+**While the paper is under double-blind review:** passive listing (Scholar, Semantic Scholar, ORCID, Search Console) is fine. Active promotion (Hugging Face Daily Papers, social posts) needs a check of the venue's rules for the review period first.
+
+1. **arXiv Comments.** Put `Project page: https://www.lechen-zhang.com/<NAME>/` in Comments when you submit. Comments can't be edited later without a new version, except the same day before 14:00 US Eastern. So if it's missing, add it at the next real replacement. The Comments field isn't cumulative: carry the old comments forward.
+2. **Hugging Face Papers.**
+   - Sign in at huggingface.co and open `https://huggingface.co/papers/ID`. If it isn't indexed yet, search the ID on huggingface.co/papers and choose the option to index it.
+   - Click your name in the author list → **Claim authorship**. The HF team verifies it, then the paper shows as verified on your HF profile.
+   - Models, datasets or Spaces whose README links the arXiv paper appear on the paper page automatically.
+3. **Google Scholar profile.** Open scholar.google.com/citations (your profile) → **+** → **Add articles**, search the title and add it. If it isn't found, use **Add article manually**. Then check that the arXiv version and any venue version are merged.
+4. **Semantic Scholar.** Search your name → your author page → **Claim Author Page** (a moderator reviews it). After approval, use **Add Papers** for missing papers or to fix author lists. Claim only one author page.
+5. **ORCID** (0009-0004-8473-8025). Go to **Works → + Add → Add DOI** and paste `10.48550/arXiv.ID`.
+6. **OpenReview profile.** Add your homepage, ORCID, Semantic Scholar and DBLP links, and import publications from DBLP. DBLP lists arXiv papers by itself after a while.
+7. **alphaXiv** (`alphaxiv.org/abs/ID`). Signing in with your institutional email marks you as a verified author, so you can answer comments. This one is optional.
+8. **Code repo** (GitHub). Set the **About → Website** field to the project page, add topics, keep the README badges (arXiv, project page, BibTeX), and add a `CITATION.cff`.
+9. **Search engines,** once per domain, not per paper:
+   - **Google Search Console:** Add property → **Domain** → `lechen-zhang.com`. Add the TXT record it shows at your DNS provider, then click Verify. Under **Sitemaps**, submit `https://www.lechen-zhang.com/sitemap.xml`.
+   - **Bing Webmaster Tools:** sign in and use **Import from Google Search Console**.
+   - For each new or changed page: in Search Console, use **URL Inspection → Request indexing**.
 
 ## Head templates
 
@@ -126,8 +148,9 @@ Lossy or video versions only from the original (pre-GIF) footage, and only after
 | 1 | `robots.txt` + `sitemap.xml` | homepage | S1, S2 | done 12-07 (58b9b03) |
 | 2 | Homepage head: title, canonical, Twitter card, Person JSON-LD (with ORCID) | homepage | P2, P4–P6 | done 12-07 (3a449ab) |
 | 3a | Homepage: Eye, Robot title + arXiv link → arXiv 2610.19635 (site keeps its CoRL title) | homepage | P7 | done 12-07 (659b28c) |
-| 3b | Homepage: hover WebPs re-encoded lossless at max effort (pixel-identical; gaze −17.7%, au −5.9%; ea-hover left alone: its card is hidden). Owner declined lossy and load-on-hover | homepage | P9 (still WARN, 9.8 MB) | done 12-07 (595dca9) |
-| 4 | BSP head: full title, canonical, OG/Twitter + og.jpg (1200×630, page font/colours), citation_*, ScholarlyArticle (abstract = arXiv, keywords) | BSP | P2, P4–P6, A1 | ready, awaiting push |
+| 3b | Homepage: hover WebPs re-encoded lossless at max effort (pixel-identical; gaze −17.7%, au −5.9%; ea-hover left alone: its card is hidden). Owner declined lossy | homepage | – | done 12-07 (595dca9) |
+| 3c | Homepage: hover previews load right after the page has loaded (owner's option 2; same files, no quality change) | homepage | P9 | ready, awaiting push |
+| 4 | BSP head: full title, canonical, OG/Twitter + og.jpg (1200×630, page font/colours), citation_*, ScholarlyArticle (abstract = arXiv, keywords) | BSP | P2, P4–P6, A1 | done 12-07 (BSP e73b3c1) |
 | 5 | BSP abstract section | BSP | A2 | todo |
-| 6 | Owner accounts: Search Console + Bing, HF Papers, arXiv Comments at next replacement, ORCID works (BSP, Eye, Robot) | – | H1, H2 | todo |
+| 6 | Owner accounts: follow "Listing a paper on outside sites" for BSP (and Eye, Robot, AutoURDF, MoD-SLAM where missing) | – | H1, H2 | guide written 12-07; owner to do |
 | 7 | Cleanup: unused images (~21 MB), `.DS_Store`, `.gitignore` | homepage | – | todo |

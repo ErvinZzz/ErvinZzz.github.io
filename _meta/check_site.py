@@ -38,7 +38,7 @@ CRAWLERS = {
 }
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta",
         "param", "source", "track", "wbr"}
-EAGER_IMAGE_LIMIT = 3_000_000  # bytes of images that load before any interaction
+EAGER_IMAGE_LIMIT = 3_000_000  # bytes of images in the initial page load (data-src images load after it)
 RESULTS = []
 
 
@@ -363,7 +363,7 @@ def check_page(fx, page):
     total = sum(s for s, _ in eager)
     if total > EAGER_IMAGE_LIMIT:
         top = ", ".join(f"{s / 1e6:.1f} MB {u}" for s, u in sorted(eager, reverse=True)[:3])
-        report("WARN", "P9", f"{tag}: images loaded up front total {total / 1e6:.1f} MB (limit "
+        report("WARN", "P9", f"{tag}: images in the initial page load total {total / 1e6:.1f} MB (limit "
                              f"{EAGER_IMAGE_LIMIT / 1e6:.0f}); largest: {top}")
 
     if kind == "paper":
