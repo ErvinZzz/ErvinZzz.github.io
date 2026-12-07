@@ -149,8 +149,8 @@ Lossy or video versions only from the original (pre-GIF) footage, and only after
 | 2 | Homepage head: title, canonical, Twitter card, Person JSON-LD (with ORCID) | homepage | P2, P4–P6 | done 12-07 (3a449ab) |
 | 3a | Homepage: Eye, Robot title + arXiv link → arXiv 2610.19635 (site keeps its CoRL title) | homepage | P7 | done 12-07 (659b28c) |
 | 3b | Homepage: hover WebPs re-encoded lossless at max effort (pixel-identical; gaze −17.7%, au −5.9%; ea-hover left alone: its card is hidden). Owner declined lossy | homepage | – | done 12-07 (595dca9) |
-| 3c | Homepage: hover previews load right after the page has loaded (owner's option 2; same files, no quality change) | homepage | P9 | ready, awaiting push |
+| 3c | Homepage: hover previews load right after the page has loaded (owner's option 2; same files, no quality change) | homepage | P9 | done 12-07 (3736675) |
 | 4 | BSP head: full title, canonical, OG/Twitter + og.jpg (1200×630, page font/colours), citation_*, ScholarlyArticle (abstract = arXiv, keywords) | BSP | P2, P4–P6, A1 | done 12-07 (BSP e73b3c1) |
-| 5 | BSP abstract section | BSP | A2 | todo |
+| 5 | BSP abstract: collapsible `<details id="abstract">` under the stat cards (owner's option 1; the full section was removed on 11-28 by choice), opens on #abstract; 9 owner-chosen keywords shown in it and mirrored in JSON-LD | BSP | A2 | done 12-07 (BSP 7496ea6) |
 | 6 | Owner accounts: follow "Listing a paper on outside sites" for BSP (and Eye, Robot, AutoURDF, MoD-SLAM where missing) | – | H1, H2 | guide written 12-07; owner to do |
 | 7 | Cleanup: unused images (~21 MB), `.DS_Store`, `.gitignore` | homepage | – | todo |
