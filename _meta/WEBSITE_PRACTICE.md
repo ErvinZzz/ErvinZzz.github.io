@@ -155,4 +155,4 @@ Lossy or video versions only from the original (pre-GIF) footage, and only after
 | 5b | BSP abstract moved: owner found it odd under the stat cards; now a 4th "Abstract" button in the Paper/Code/BibTeX row opens it right under the row (still `id="abstract"`, opens on #abstract, open without JS) | BSP | A2 | done 12-07 (BSP 86046db) |
 | 5c | BSP denoising viewer: owner saw it "stuck" on every visit = the built-in ~1 s stop on iteration 5; stop removed (owner: do not keep any emphasis), end-of-loop button no longer flips to ▶. CPU/network were fine (≈1% main thread, 0.7 MB first screen) | BSP | – | done 12-07 (BSP e0808e7) |
 | 6 | Owner accounts: follow "Listing a paper on outside sites" for BSP (and Eye, Robot, AutoURDF, MoD-SLAM where missing) | – | H1, H2 | guide written 12-07; owner to do |
-| 7 | Cleanup: unused images (~21 MB), `.DS_Store`, `.gitignore` | homepage | – | todo |
+| 7 | Cleanup: 10 unused original images (21.1 MB, still in history) and 4 tracked `.DS_Store` removed; `.gitignore` ignores `.DS_Store`. Hidden ICRA 2024 card and its ea.webp / ea-hover.webp kept (owner) | homepage | – | done 12-07 (2bfd1f5) |
