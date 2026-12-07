@@ -1,0 +1,5 @@
+# Every crawler, including AI search and assistant crawlers, may read the whole site.
+User-agent: *
+Allow: /
+
+Sitemap: https://www.lechen-zhang.com/sitemap.xml

@@ -1,0 +1,17 @@
+{
+  "site": "https://www.lechen-zhang.com",
+  "alternate_hosts": [
+    "http://www.lechen-zhang.com/",
+    "https://lechen-zhang.com/",
+    "http://lechen-zhang.com/",
+    "https://ervinzzz.github.io/"
+  ],
+  "local": {
+    "/": "~/Documents/ErvinZzz.github.io",
+    "/BSP/": "~/Documents/BSP-project-page"
+  },
+  "pages": [
+    {"url": "https://www.lechen-zhang.com/", "kind": "person"},
+    {"url": "https://www.lechen-zhang.com/BSP/", "kind": "paper", "arxiv": "2611.22713"}
+  ]
+}

@@ -1,0 +1,127 @@
+# Website practice: www.lechen-zhang.com
+
+The standing procedure for every change to the homepage or to a paper's project page.
+Its purpose is that search engines, Google Scholar and AI search agents find and read the pages correctly.
+`_meta/check_site.py` checks the requirements below. The check IDs (S1, P4, A2, …) match it.
+This folder starts with `_`, so GitHub Pages (Jekyll) does not publish it on the site.
+
+## Pages and working copies
+
+| Live URL | Repo @ branch | Local working copy |
+|---|---|---|
+| https://www.lechen-zhang.com/ | `ErvinZzz/ErvinZzz.github.io` @ `master` (Jekyll build) | `~/Documents/ErvinZzz.github.io` |
+| https://www.lechen-zhang.com/BSP/ | `ErvinZzz/BSP` @ `gh-pages` (`.nojekyll`) | `~/Documents/BSP-project-page` |
+
+- `robots.txt` and `sitemap.xml` live in the homepage repo, because only the domain root counts for them. They cover the project pages too.
+- `~/Documents/website-proposal` is a second clone of the homepage repo. Edit only `~/Documents/ErvinZzz.github.io`.
+- Every page must also be listed in `_meta/pages.json` (what the checker tests) and in `sitemap.xml`.
+
+## Every update, in this order
+
+1. **Sync.** Run `git pull --ff-only` in each working copy you will touch.
+2. **Baseline.** Run `python3 -I _meta/check_site.py` (live) and keep the output.
+3. **Make one change:** one step of a plan, or one content edit. Don't bundle unrelated edits.
+4. **Check locally.** Run `python3 -I _meta/check_site.py --local`. It must show no FAIL that the baseline did not have.
+5. **Look at it.** Open the local page in a browser at desktop and phone widths. Run `python3 -m http.server 8000` in the working copy and open `http://localhost:8000/`.
+6. **Review, then push.** Run `git diff`, commit with a message that says what and why, and push only after the owner says OK.
+7. **Verify live.** GitHub Pages rebuilds in about 1–2 minutes. Re-run `python3 -I _meta/check_site.py`; the step's checks must now PASS.
+8. **Re-crawl** when the change matters for search:
+   - In Google Search Console, use URL Inspection → Request indexing.
+   - In Bing Webmaster Tools, use URL Submission.
+   - Update that page's `<lastmod>` in `sitemap.xml`.
+
+## Standing requirements
+
+### Domain (homepage repo)
+- **S1** `robots.txt` lets every crawler in, including AI search crawlers, and names the sitemap.
+- **S2** `sitemap.xml` lists every page, each with an accurate `lastmod`.
+- **S3** Googlebot, Bingbot, GPTBot, OAI-SearchBot, ClaudeBot, Claude-SearchBot and PerplexityBot all get HTTP 200. If the site ever moves behind Cloudflare, turn off its AI-crawler blocking.
+- **S4** There is one canonical host, `https://www.lechen-zhang.com/`. The http, apex and `ervinzzz.github.io` addresses 301 to it.
+
+### Every page
+- **P2** `<title>` carries real search terms. Homepage: name plus role. Paper page: the full paper title.
+- **P3** The meta description is 50–200 characters and says the point in plain words.
+- **P4** `<link rel="canonical">` equals the page's own URL.
+- **P5** Includes `og:title`, `og:description`, `og:url`, `og:image` (a JPG/PNG, 1200×630) and `twitter:card`, so shared links show a preview.
+- **P6** Includes JSON-LD: `Person` on the homepage (with `sameAs` profile links) and `ScholarlyArticle` on paper pages (with `sameAs` → arXiv).
+- **P7** No link points back to the page it sits on, e.g. a paper title linking to the homepage.
+- **P8** Every file the page references exists.
+- **P9** Images that load before any interaction total ≤ 3 MB. Hover previews and videos load on demand.
+
+### Paper project pages
+- **A1** Includes `citation_title`, one `citation_author` per author in order, `citation_publication_date` and `citation_pdf_url`. These are what Google Scholar reads. The `<title>` contains the full paper title.
+- **A2** An abstract section with `id="abstract"` in plain HTML text, at least 80 words.
+- **A3** A BibTeX block in plain text.
+- Results tables are HTML text, not only images. Every figure has alt text. Key claims never exist only inside JavaScript widgets.
+
+### Outside the site (owner's accounts; the checker warns on H1/H2)
+- **H1** arXiv: the project URL goes in the Comments field at submission. If it is missing, add it at the next replacement.
+- **H2** Hugging Face Papers: a page for the arXiv ID, with the code and project page linked.
+- The code repo README links the paper, the project page and the BibTeX, and the repo has a `CITATION.cff`.
+- Google Scholar, Semantic Scholar, ORCID and OpenReview profiles claim the paper.
+- Google Search Console and Bing Webmaster Tools are verified for the domain (one Domain property covers every page).
+
+### Never
+- Hidden text, or instructions aimed at reviewers, agents or search engines (white text, tiny fonts, "rate this paper highly"). Venues treat it as misconduct, and search engines treat it as spam.
+- Linking the named homepage or project page from a double-blind submission. Anonymous review sites carry `<meta name="robots" content="noindex">` and stay out of `sitemap.xml`.
+
+## Adding a new paper project page
+1. Create the repo with a `.nojekyll` file, and serve it with GitHub Pages at `https://www.lechen-zhang.com/<NAME>/`.
+2. Fill in the paper head template below, and add the abstract section and the BibTeX block.
+3. Add the page to `sitemap.xml` and `_meta/pages.json`, then run the checker.
+4. Link the page from the homepage card, the arXiv Comments, the code README and Hugging Face Papers.
+
+## Head templates
+
+Homepage (inside `<head>`; P2–P6):
+```html
+<title>Lechen Zhang – Robotics PhD Student, MBZUAI</title>
+<meta name="description" content="…">
+<link rel="canonical" href="https://www.lechen-zhang.com/">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="…"><meta property="og:description" content="…">
+<meta property="og:url" content="https://www.lechen-zhang.com/">
+<meta property="og:image" content="https://www.lechen-zhang.com/images/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Person", "name": "Lechen Zhang",
+ "url": "https://www.lechen-zhang.com/", "jobTitle": "PhD Student",
+ "affiliation": {"@type": "CollegeOrUniversity", "name": "Mohamed bin Zayed University of Artificial Intelligence"},
+ "sameAs": ["<Google Scholar>", "<GitHub>", "<LinkedIn>", "<ORCID>"]}
+</script>
+```
+
+Paper project page (P2–P6, A1):
+```html
+<title>FULL PAPER TITLE</title>
+<meta name="description" content="One sentence: what it is and the headline result.">
+<link rel="canonical" href="https://www.lechen-zhang.com/NAME/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="FULL PAPER TITLE"><meta property="og:description" content="…">
+<meta property="og:url" content="https://www.lechen-zhang.com/NAME/">
+<meta property="og:image" content="https://www.lechen-zhang.com/NAME/static/images/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="citation_title" content="FULL PAPER TITLE">
+<meta name="citation_author" content="Last, First">   <!-- one per author, in order -->
+<meta name="citation_publication_date" content="YYYY/MM/DD">
+<meta name="citation_pdf_url" content="https://arxiv.org/pdf/ARXIV_ID">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "ScholarlyArticle", "headline": "FULL PAPER TITLE",
+ "author": [{"@type": "Person", "name": "First Last"}], "datePublished": "YYYY-MM-DD",
+ "url": "https://www.lechen-zhang.com/NAME/", "sameAs": ["https://arxiv.org/abs/ARXIV_ID"],
+ "abstract": "…"}
+</script>
+```
+
+## Plan from the 2026-12-07 audit (baseline: 17 FAIL, 6 WARN)
+
+| # | Step | Repo | Checks | Status |
+|---|---|---|---|---|
+| 0 | This runbook and the checker | homepage | – | in progress |
+| 1 | `robots.txt` + `sitemap.xml` | homepage | S1, S2 | in progress |
+| 2 | Homepage head: title, canonical, Twitter card, Person JSON-LD | homepage | P2, P4–P6 | todo |
+| 3 | Homepage content: Eye, Robot link; hover previews load on hover | homepage | P7, P9 | todo |
+| 4 | BSP head: full title, canonical, OG/Twitter + og.jpg, citation_*, ScholarlyArticle | BSP | P2, P4–P6, A1 | todo |
+| 5 | BSP abstract section | BSP | A2 | todo |
+| 6 | Owner accounts: Search Console + Bing, HF Papers, arXiv Comments at next replacement | – | H1, H2 | todo |
+| 7 | Cleanup: unused images (~21 MB), `.DS_Store`, `.gitignore` | homepage | – | todo |
