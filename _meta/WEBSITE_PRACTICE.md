@@ -118,10 +118,11 @@ Paper project page (P2–P6, A1):
 
 | # | Step | Repo | Checks | Status |
 |---|---|---|---|---|
-| 0 | This runbook and the checker | homepage | – | ready, awaiting push |
-| 1 | `robots.txt` + `sitemap.xml` | homepage | S1, S2 | ready, awaiting push |
-| 2 | Homepage head: title, canonical, Twitter card, Person JSON-LD (with ORCID) | homepage | P2, P4–P6 | ready, awaiting push |
-| 3 | Homepage content: Eye, Robot link; hover previews load on hover | homepage | P7, P9 | todo |
+| 0 | This runbook and the checker | homepage | – | done 12-07 (58b9b03) |
+| 1 | `robots.txt` + `sitemap.xml` | homepage | S1, S2 | done 12-07 (58b9b03) |
+| 2 | Homepage head: title, canonical, Twitter card, Person JSON-LD (with ORCID) | homepage | P2, P4–P6 | done 12-07 (3a449ab) |
+| 3a | Homepage: Eye, Robot title + arXiv link → arXiv 2610.19635 (site keeps its CoRL title) | homepage | P7 | ready, awaiting push |
+| 3b | Homepage: hover previews load on first hover (and maybe a lossy gaze-hover) | homepage | P9 | awaiting owner decision |
 | 4 | BSP head: full title, canonical, OG/Twitter + og.jpg, citation_*, ScholarlyArticle | BSP | P2, P4–P6, A1 | todo |
 | 5 | BSP abstract section | BSP | A2 | todo |
 | 6 | Owner accounts: Search Console + Bing, HF Papers, arXiv Comments at next replacement, ORCID works (BSP, Eye, Robot) | – | H1, H2 | todo |
