@@ -126,8 +126,8 @@ Lossy or video versions only from the original (pre-GIF) footage, and only after
 | 1 | `robots.txt` + `sitemap.xml` | homepage | S1, S2 | done 12-07 (58b9b03) |
 | 2 | Homepage head: title, canonical, Twitter card, Person JSON-LD (with ORCID) | homepage | P2, P4–P6 | done 12-07 (3a449ab) |
 | 3a | Homepage: Eye, Robot title + arXiv link → arXiv 2610.19635 (site keeps its CoRL title) | homepage | P7 | done 12-07 (659b28c) |
-| 3b | Homepage: hover WebPs re-encoded lossless at max effort (pixel-identical; gaze −17.7%, au −5.9%; ea-hover left alone: its card is hidden). Owner declined lossy and load-on-hover | homepage | P9 (still WARN, 9.9 MB) | ready, awaiting push |
-| 4 | BSP head: full title, canonical, OG/Twitter + og.jpg, citation_*, ScholarlyArticle | BSP | P2, P4–P6, A1 | todo |
+| 3b | Homepage: hover WebPs re-encoded lossless at max effort (pixel-identical; gaze −17.7%, au −5.9%; ea-hover left alone: its card is hidden). Owner declined lossy and load-on-hover | homepage | P9 (still WARN, 9.8 MB) | done 12-07 (595dca9) |
+| 4 | BSP head: full title, canonical, OG/Twitter + og.jpg (1200×630, page font/colours), citation_*, ScholarlyArticle (abstract = arXiv, keywords) | BSP | P2, P4–P6, A1 | ready, awaiting push |
 | 5 | BSP abstract section | BSP | A2 | todo |
 | 6 | Owner accounts: Search Console + Bing, HF Papers, arXiv Comments at next replacement, ORCID works (BSP, Eye, Robot) | – | H1, H2 | todo |
 | 7 | Cleanup: unused images (~21 MB), `.DS_Store`, `.gitignore` | homepage | – | todo |
