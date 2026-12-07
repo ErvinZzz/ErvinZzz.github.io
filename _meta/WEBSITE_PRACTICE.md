@@ -114,6 +114,10 @@ Paper project page (P2–P6, A1):
 </script>
 ```
 
+## Image encoding rule (owner 12-07)
+Hover animations stay lossless: a re-encode must be pixel-identical in every frame, with the same timing and looping. Best lossless setting found: libwebp anim lossless, `method=6`, `quality=100`, `minimize_size` (same result as `gif2webp -m 6 -q 100 -min_size` from the GIF).
+Lossy or video versions only from the original (pre-GIF) footage, and only after the owner compares frames side by side.
+
 ## Plan from the 2026-12-07 audit (baseline: 17 FAIL, 6 WARN)
 
 | # | Step | Repo | Checks | Status |
@@ -121,8 +125,8 @@ Paper project page (P2–P6, A1):
 | 0 | This runbook and the checker | homepage | – | done 12-07 (58b9b03) |
 | 1 | `robots.txt` + `sitemap.xml` | homepage | S1, S2 | done 12-07 (58b9b03) |
 | 2 | Homepage head: title, canonical, Twitter card, Person JSON-LD (with ORCID) | homepage | P2, P4–P6 | done 12-07 (3a449ab) |
-| 3a | Homepage: Eye, Robot title + arXiv link → arXiv 2610.19635 (site keeps its CoRL title) | homepage | P7 | ready, awaiting push |
-| 3b | Homepage: hover previews load on first hover (and maybe a lossy gaze-hover) | homepage | P9 | awaiting owner decision |
+| 3a | Homepage: Eye, Robot title + arXiv link → arXiv 2610.19635 (site keeps its CoRL title) | homepage | P7 | done 12-07 (659b28c) |
+| 3b | Homepage: hover WebPs re-encoded lossless at max effort (pixel-identical; gaze −17.7%, au −5.9%; ea-hover left alone: its card is hidden). Owner declined lossy and load-on-hover | homepage | P9 (still WARN, 9.9 MB) | ready, awaiting push |
 | 4 | BSP head: full title, canonical, OG/Twitter + og.jpg, citation_*, ScholarlyArticle | BSP | P2, P4–P6, A1 | todo |
 | 5 | BSP abstract section | BSP | A2 | todo |
 | 6 | Owner accounts: Search Console + Bing, HF Papers, arXiv Comments at next replacement, ORCID works (BSP, Eye, Robot) | – | H1, H2 | todo |
