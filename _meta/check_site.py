@@ -292,13 +292,17 @@ def check_page(fx, page):
     title = re.sub(r"\s+", " ", p.title).strip()
     if not title:
         report("FAIL", "P2", f"{tag}: no <title>")
+    elif len(title) > 70:   # Bing Webmaster Tools reports longer titles as an error
+        report("FAIL", "P2", f"{tag}: <title> is {len(title)} chars (at most 70)")
     elif len(title) < 25:
         report("WARN", "P2", f"{tag}: <title> '{title}' is too short to carry search terms")
     desc = meta.get("description", "")
     if not desc:
         report("FAIL", "P3", f"{tag}: no meta description")
-    elif not 50 <= len(desc) <= 200:
-        report("WARN", "P3", f"{tag}: meta description is {len(desc)} chars (aim for 50-200)")
+    elif len(desc) > 160:   # Bing reports descriptions outside 25-160 chars as an error
+        report("FAIL", "P3", f"{tag}: meta description is {len(desc)} chars (at most 160)")
+    elif len(desc) < 50:
+        report("WARN", "P3", f"{tag}: meta description is {len(desc)} chars (aim for 50-160)")
     canon = [l.get("href", "") for l in p.links if "canonical" in l.get("rel", "").split()]
     if not canon:
         report("FAIL", "P4", f"{tag}: no <link rel=canonical>")
@@ -353,6 +357,10 @@ def check_page(fx, page):
     if missing_refs:
         report("FAIL", "P8", f"{tag}: missing files: {', '.join(missing_refs[:8])}")
 
+    no_alt = [img.get("src") or img.get("data-src") or "?" for img in p.imgs if not (img.get("alt") or "").strip()]
+    if no_alt:   # Bing reports images with no or empty alt text
+        report("WARN", "P10", f"{tag}: {len(no_alt)} image(s) without alt text: {', '.join(no_alt[:6])}")
+
     eager = []
     for img in p.imgs:
         if img.get("loading") == "lazy" or not img.get("src") or img["src"].startswith("data:"):
@@ -369,8 +377,6 @@ def check_page(fx, page):
     if kind == "paper":
         if not meta.get("citation_title"):
             report("FAIL", "A1", f"{tag}: no citation_title")
-        elif norm(meta["citation_title"]) not in norm(title):
-            report("WARN", "A1", f"{tag}: <title> does not contain the full paper title")
         for k in ("citation_publication_date", "citation_pdf_url"):
             if not meta.get(k):
                 report("FAIL", "A1", f"{tag}: no {k}")

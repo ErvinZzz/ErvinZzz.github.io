@@ -39,8 +39,9 @@ This folder starts with `_`, so GitHub Pages (Jekyll) does not publish it on the
 - **S4** There is one canonical host, `https://www.lechen-zhang.com/`. The http, apex and `ervinzzz.github.io` addresses 301 to it.
 
 ### Every page
-- **P2** `<title>` carries real search terms. Homepage: name plus role. Paper page: the full paper title.
-- **P3** The meta description is 50–200 characters and says the point in plain words.
+- **P2** `<title>` carries real search terms in at most 70 characters (Bing reports longer ones as errors). Homepage: name plus role. Paper page: the method's name, its acronym and the key terms, e.g. "Body Schema Policy (BSP) for Efficient Robot Loco-Manipulation"; the full paper title goes in `citation_title` and the JSON-LD.
+- **P3** The meta description is 50–160 characters (Bing reports anything outside 25–160 as an error) and says the point in plain words.
+- **P10** Every visible `<img>` has alt text saying what it shows (Bing reports empty `alt=""`); hover duplicates describe their animation.
 - **P4** `<link rel="canonical">` equals the page's own URL.
 - **P5** Includes `og:title`, `og:description`, `og:url`, `og:image` and `twitter:card`, so shared links show a preview. Paper pages use a 1200×630 JPG/PNG with `summary_large_image`. The homepage uses the square portrait `images/og.jpg` (640×640) with `summary`, because a wide card would crop it.
 - **P6** Includes JSON-LD: `Person` on the homepage (with `sameAs` profile links) and `ScholarlyArticle` on paper pages (with `sameAs` → arXiv).
@@ -49,7 +50,7 @@ This folder starts with `_`, so GitHub Pages (Jekyll) does not publish it on the
 - **P9** Images in the initial page load total ≤ 3 MB. Hover previews use `data-src` and get their `src` from the page script once the page has loaded, or at once when their card is reached; a CSS rule keeps them hidden until then.
 
 ### Paper project pages
-- **A1** Includes `citation_title`, one `citation_author` per author in order, `citation_publication_date` and `citation_pdf_url`. These are what Google Scholar reads. The `<title>` contains the full paper title.
+- **A1** Includes `citation_title`, one `citation_author` per author in order, `citation_publication_date` and `citation_pdf_url`. These are what Google Scholar reads; `citation_title` carries the full paper title.
 - **A2** An abstract section with `id="abstract"` in plain HTML text, at least 80 words.
 - **A3** A BibTeX block in plain text.
 - Results tables are HTML text, not only images. Every figure has alt text. Key claims never exist only inside JavaScript widgets.
@@ -116,7 +117,7 @@ Homepage (inside `<head>`; P2–P6):
 
 Paper project page (P2–P6, A1):
 ```html
-<title>FULL PAPER TITLE</title>
+<title>METHOD NAME (ACRONYM) for KEY TERMS</title>  <!-- at most 70 characters -->
 <meta name="description" content="One sentence: what it is and the headline result.">
 <link rel="canonical" href="https://www.lechen-zhang.com/NAME/">
 <meta property="og:type" content="article">
@@ -151,6 +152,8 @@ Lossy or video versions only from the original (pre-GIF) footage, and only after
 | 3b | Homepage: hover WebPs re-encoded lossless at max effort (pixel-identical; gaze −17.7%, au −5.9%; ea-hover left alone: its card is hidden). Owner declined lossy | homepage | – | done 12-07 (595dca9) |
 | 3c | Homepage: hover previews load right after the page has loaded (owner's option 2; same files, no quality change) | homepage | P9 | done 12-07 (3736675) |
 | 4 | BSP head: full title, canonical, OG/Twitter + og.jpg (1200×630, page font/colours), citation_*, ScholarlyArticle (abstract = arXiv, keywords) | BSP | P2, P4–P6, A1 | done 12-07 (BSP e73b3c1) |
+| 2b | Homepage: title lengthened to 60 chars ("· Robot Learning"; Bing flagged the old 12-char title) and alt text on all 9 card/hover images; checker P10 warns on missing alt | homepage | P2, P10 | done 12-07 (this commit) |
+| 4b | BSP title and description shortened to Bing's limits (title 93 → 62 chars, description 189 → 148 chars); checker P2/P3 now fail above 70/160 | BSP | P2, P3 | done 12-07 (BSP 467a3dc) |
 | 5 | BSP abstract: collapsible `<details id="abstract">` under the stat cards (owner's option 1; the full section was removed on 11-28 by choice), opens on #abstract; 9 owner-chosen keywords shown in it and mirrored in JSON-LD | BSP | A2 | done 12-07 (BSP 7496ea6) |
 | 5b | BSP abstract moved: owner found it odd under the stat cards; now a 4th "Abstract" button in the Paper/Code/BibTeX row opens it right under the row (still `id="abstract"`, opens on #abstract, open without JS) | BSP | A2 | done 12-07 (BSP 86046db) |
 | 5c | BSP denoising viewer: owner saw it "stuck" on every visit = the built-in ~1 s stop on iteration 5; stop removed (owner: do not keep any emphasis), end-of-loop button no longer flips to ▶. CPU/network were fine (≈1% main thread, 0.7 MB first screen) | BSP | – | done 12-07 (BSP e0808e7) |
