@@ -90,7 +90,7 @@ Do these in order: the first ones carry the most weight. `ID` is the arXiv ID, e
 7. **alphaXiv** (`alphaxiv.org/abs/ID`). Signing in with your institutional email marks you as a verified author, so you can answer comments. This one is optional.
 8. **Code repo** (GitHub). Set the **About → Website** field to the project page, add topics, keep the README badges (arXiv, project page, BibTeX), and add a `CITATION.cff`.
 9. **Search engines,** once per domain, not per paper:
-   - **Google Search Console:** Add property → **Domain** → `lechen-zhang.com`. Add the TXT record it shows at your DNS provider, then click Verify. Under **Sitemaps**, submit `https://www.lechen-zhang.com/sitemap.xml`.
+   - **Google Search Console:** Add property → **Domain** → `lechen-zhang.com`. Add the TXT record it shows at your DNS provider (for lechen-zhang.com: Squarespace Domains → DNS → DNS Settings → Custom records, Host `@`; leave the GitHub Pages A records and the `www` CNAME alone), then click Verify. Under **Sitemaps**, submit `https://www.lechen-zhang.com/sitemap.xml`.
    - **Bing Webmaster Tools:** sign in and use **Import from Google Search Console**.
    - For each new or changed page: in Search Console, use **URL Inspection → Request indexing**.
 
@@ -157,5 +157,5 @@ Lossy or video versions only from the original (pre-GIF) footage, and only after
 | 5 | BSP abstract: collapsible `<details id="abstract">` under the stat cards (owner's option 1; the full section was removed on 11-28 by choice), opens on #abstract; 9 owner-chosen keywords shown in it and mirrored in JSON-LD | BSP | A2 | done 12-07 (BSP 7496ea6) |
 | 5b | BSP abstract moved: owner found it odd under the stat cards; now a 4th "Abstract" button in the Paper/Code/BibTeX row opens it right under the row (still `id="abstract"`, opens on #abstract, open without JS) | BSP | A2 | done 12-07 (BSP 86046db) |
 | 5c | BSP denoising viewer: owner saw it "stuck" on every visit = the built-in ~1 s stop on iteration 5; stop removed (owner: do not keep any emphasis), end-of-loop button no longer flips to ▶. CPU/network were fine (≈1% main thread, 0.7 MB first screen) | BSP | – | done 12-07 (BSP e0808e7) |
-| 6 | Owner accounts: follow "Listing a paper on outside sites" for BSP (and Eye, Robot, AutoURDF, MoD-SLAM where missing) | – | H1, H2 | guide written 12-07; owner to do |
+| 6 | Owner accounts: follow "Listing a paper on outside sites" for BSP (and Eye, Robot, AutoURDF, MoD-SLAM where missing) | – | H1, H2 | Search Console verified (TXT live 12-07) and Bing set up 12-07; still open: HF claim + links, ORCID (BSP, Eye, Robot), Scholar/Semantic Scholar check, arXiv Comments. Code repo CITATION.cff added 12-07 |
 | 7 | Cleanup: 10 unused original images (21.1 MB, still in history) and 4 tracked `.DS_Store` removed; `.gitignore` ignores `.DS_Store`. Hidden ICRA 2024 card and its ea.webp / ea-hover.webp kept (owner) | homepage | – | done 12-07 (2bfd1f5) |
