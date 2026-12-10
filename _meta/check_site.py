@@ -176,11 +176,6 @@ class PageParser(HTMLParser):
             self.abstract.append(d)
 
 
-def norm(s):
-    s = s.replace("–", "-").replace("—", "-").replace("--", "-")
-    return re.sub(r"\s+", " ", s).strip().lower()
-
-
 def same_page(a, b):
     return a.split("#")[0].rstrip("/") == b.split("#")[0].rstrip("/")
 
@@ -263,16 +258,46 @@ def check_site(fx, only):
                if fx.get(p["url"], ua=ua, head=True)[0] != 200]
     report("FAIL" if refused else "PASS", "S3",
            "refused: " + "; ".join(refused) if refused else f"{len(CRAWLERS)} crawler user-agents get every page")
-    # S4 one canonical host
-    bad_hosts = 0
-    for alt in CFG["alternate_hosts"]:
-        st, h, _ = fx.get(alt, follow=False)
-        loc = h.get("location", "")
-        if not (st in (301, 308) and loc.startswith(SITE + "/")):
-            bad_hosts += 1
-            report("FAIL", "S4", f"{alt} -> {st} {loc} (expected a permanent redirect to {SITE}/)")
+    # S4 one canonical address per page: the http, apex and github.io forms of every page 301 to it.
+    # A project repo has its own "Enforce HTTPS" switch, so each page is tried, not only the root.
+    bad_hosts = tried = 0
+    for page in pages:
+        path = urllib.parse.urlsplit(page["url"]).path or "/"
+        for alt in CFG["alternate_hosts"]:
+            alt_url = alt.rstrip("/") + path
+            tried += 1
+            st, h, _ = fx.get(alt_url, follow=False)
+            loc = h.get("location", "")
+            if not (st in (301, 308) and same_page(loc, page["url"])):
+                bad_hosts += 1
+                report("FAIL", "S4", f"{alt_url} -> {st} {loc} (expected a permanent redirect to {page['url']})")
     if not bad_hosts:
-        report("PASS", "S4", f"{len(CFG['alternate_hosts'])} alternate hosts redirect to {SITE}/")
+        report("PASS", "S4", f"{tried} alternate addresses redirect to their canonical page")
+    # S5 no other GitHub Pages site of the account is served under the domain without being listed:
+    # every Pages repo of the user also appears at SITE/<repo>/, and an old copy shows outdated facts under the name.
+    if only:
+        return
+    user = CFG.get("github_user")
+    st, _, body = fx.get(f"https://api.github.com/users/{user}/repos?per_page=100")
+    if st != 200:
+        report("WARN", "S5", f"could not list {user}'s GitHub repos (HTTP {st}); check their Pages by hand")
+        return
+    listed = {(urllib.parse.urlsplit(p["url"]).path or "/").strip("/").lower() for p in CFG["pages"]}
+    extra = []
+    for repo in json.loads(body):
+        name = repo["name"]
+        if not repo.get("has_pages") or name.lower() == f"{user}.github.io".lower() or name.lower() in listed:
+            continue
+        url = f"{SITE}/{name}/"
+        st, _, html_body = fx.get(url)
+        hidden = re.search(rb'<meta[^>]+name=["\']robots["\'][^>]+noindex', html_body or b"", re.I)
+        if st == 200 and not hidden:
+            extra.append(url)
+    if extra:
+        report("FAIL", "S5", "served under the domain but not in pages.json (unpublish them in the repo's "
+                             "Settings -> Pages, or list them): " + ", ".join(extra))
+    else:
+        report("PASS", "S5", f"no unlisted GitHub Pages site of {user} is served under the domain")
 
 
 def check_page(fx, page):

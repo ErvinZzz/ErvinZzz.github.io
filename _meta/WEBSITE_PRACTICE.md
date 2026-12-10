@@ -36,7 +36,8 @@ This folder starts with `_`, so GitHub Pages (Jekyll) does not publish it on the
 - **S1** `robots.txt` lets every crawler in, including AI search crawlers, and names the sitemap.
 - **S2** `sitemap.xml` lists every page, each with an accurate `lastmod`.
 - **S3** Googlebot, Bingbot, GPTBot, OAI-SearchBot, ClaudeBot, Claude-SearchBot and PerplexityBot all get HTTP 200. If the site ever moves behind Cloudflare, turn off its AI-crawler blocking.
-- **S4** There is one canonical host, `https://www.lechen-zhang.com/`. The http, apex and `ervinzzz.github.io` addresses 301 to it.
+- **S4** There is one canonical host, `https://www.lechen-zhang.com/`. The http, apex and `ervinzzz.github.io` addresses of every page 301 to its canonical URL. Each project repo has its own **Enforce HTTPS** switch (Settings → Pages); BSP shipped without it, so `http://www.lechen-zhang.com/BSP/` answered 200.
+- **S5** No other GitHub Pages site of `ErvinZzz` is served under the domain unless it is in `pages.json`. Every Pages repo also appears at `https://www.lechen-zhang.com/<repo>/`; `old_website` (a 2025 Hugo copy saying "graduate student … at Columbia") was live there. Unpublish such repos in Settings → Pages.
 
 ### Every page
 - **P2** `<title>` carries real search terms in at most 70 characters (Bing reports longer ones as errors). Homepage: name plus role. Paper page: the method's name, its acronym and the key terms, e.g. "Body Schema Policy (BSP) for Efficient Robot Loco-Manipulation"; the full paper title goes in `citation_title` and the JSON-LD.
@@ -67,7 +68,7 @@ This folder starts with `_`, so GitHub Pages (Jekyll) does not publish it on the
 - Linking the named homepage or project page from a double-blind submission. Anonymous review sites carry `<meta name="robots" content="noindex">` and stay out of `sitemap.xml`.
 
 ## Adding a new paper project page
-1. Create the repo with a `.nojekyll` file, and serve it with GitHub Pages at `https://www.lechen-zhang.com/<NAME>/`.
+1. Create the repo with a `.nojekyll` file, and serve it with GitHub Pages at `https://www.lechen-zhang.com/<NAME>/`. In the repo's Settings → Pages, tick **Enforce HTTPS** (S4).
 2. Fill in the paper head template below, and add the abstract section and the BibTeX block.
 3. Add the page to `sitemap.xml` and `_meta/pages.json`, then run the checker.
 4. Link the page from the homepage card, the arXiv Comments, the code README and Hugging Face Papers.
@@ -93,6 +94,12 @@ Do these in order: the first ones carry the most weight. `ID` is the arXiv ID, e
    - **Google Search Console:** Add property → **Domain** → `lechen-zhang.com`. Add the TXT record it shows at your DNS provider (for lechen-zhang.com: Squarespace Domains → DNS → DNS Settings → Custom records, Host `@`; leave the GitHub Pages A records and the `www` CNAME alone), then click Verify. Under **Sitemaps**, submit `https://www.lechen-zhang.com/sitemap.xml`.
    - **Bing Webmaster Tools:** sign in and use **Import from Google Search Console**.
    - For each new or changed page: in Search Console, use **URL Inspection → Request indexing**.
+
+## Reading Search Console and Bing reports
+- **Page with redirect:** an alternate address (http, no-www, `/BSP` without the slash) that 301s to the canonical page. Expected; no action, no "Validate fix".
+- **Not found (404):** a URL that once existed. Since the domain went live (2025-04-03) the only page-like file removed is `data/cv.pdf` (online 2025-04-03 → 2025-06-27; its homepage link is commented out). Leave it, and Google drops it, or put a current CV back at that exact path.
+- **Crawled / Discovered – currently not indexed:** usually time; check S3, the sitemap, then URL Inspection → Request indexing.
+- Click a row to see its example URLs before changing anything; run the checker live afterwards.
 
 ## Head templates
 
@@ -159,3 +166,4 @@ Lossy or video versions only from the original (pre-GIF) footage, and only after
 | 5c | BSP denoising viewer: owner saw it "stuck" on every visit = the built-in ~1 s stop on iteration 5; stop removed (owner: do not keep any emphasis), end-of-loop button no longer flips to ▶. CPU/network were fine (≈1% main thread, 0.7 MB first screen) | BSP | – | done 12-07 (BSP e0808e7) |
 | 6 | Owner accounts: follow "Listing a paper on outside sites" for BSP (and Eye, Robot, AutoURDF, MoD-SLAM where missing) | – | H1, H2 | Search Console verified (TXT live 12-07) and Bing set up 12-07; still open: HF claim + links, ORCID (BSP, Eye, Robot), Scholar/Semantic Scholar check, arXiv Comments. Code repo CITATION.cff added 12-07 |
 | 7 | Cleanup: 10 unused original images (21.1 MB, still in history) and 4 tracked `.DS_Store` removed; `.gitignore` ignores `.DS_Store`. Hidden ICRA 2024 card and its ea.webp / ea-hover.webp kept (owner) | homepage | – | done 12-07 (2bfd1f5) |
+| 8 | Search Console 12-10: redirects (3) expected; 404 = old `data/cv.pdf`. Found and added to the checker: BSP lacks Enforce HTTPS (S4), `old_website` published under the domain (S5). Owner: tick Enforce HTTPS on BSP, unpublish `old_website` | – | S4, S5 | checker done 12-10 (this commit); owner settings open |
