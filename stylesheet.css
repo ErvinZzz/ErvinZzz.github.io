@@ -90,8 +90,6 @@
   --text-3: #626a78;
   --link: #0066cc;
   --link-hover: #0077ed;
-  /* Co-author links: muted enough that a nine-name list stays calm. */
-  --author-link: #4f6b8f;
   /* The venue badge stays out of the blue family on purpose: blue on this page
      means "you can click this", and a venue is a fact, not an action. */
   --venue-ink: #333e4f;
@@ -579,8 +577,9 @@ h2 {
   color: var(--text-2);
 }
 
+/* Every co-author in one colour; a linked name turns blue under the pointer. */
 .authors a {
-  color: var(--author-link);
+  color: inherit;
 }
 
 .authors a:hover {
