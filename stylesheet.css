@@ -759,6 +759,10 @@ h2 {
   text-align: center;
 }
 
+/* The visitor map is drawn in the page's own colours, set by the parameters
+   on its script in index.html: a pale sea (co), land in a soft blue (cl),
+   link-blue dots (cmo) and orange for the newest visitors (cmn), the one
+   warm accent. It floats on the same shadow as the cards. */
 .visitors {
   display: flex;
   justify-content: center;
@@ -767,6 +771,12 @@ h2 {
   border-radius: 16px;
   corner-shape: squircle;
   overflow: hidden;
+}
+
+/* Only once the widget has drawn itself (it adds a link beside its script):
+   an empty box would cast a speck where a blocked map should leave nothing. */
+.visitors:has(> :not(script)) {
+  box-shadow: var(--shadow);
 }
 
 .credit {
