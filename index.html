@@ -52,23 +52,6 @@
 </head>
 
 <body>
-  <!-- The lens. A small pre-baked noise texture, stretched across the element,
-       drives a displacement map, so the backdrop bends as it passes through
-       the glass. Baking the noise rather than generating it with feTurbulence
-       turns per-pixel Perlin noise into a single texture fetch, which is what
-       makes this cheap. The CSS mask confines the
-       result to the rim, where refraction belongs. Browsers that cannot
-       reference an SVG filter from backdrop-filter drop the declaration and
-       show an undistorted rim. -->
-  <svg class="filters" aria-hidden="true" focusable="false" width="0" height="0">
-    <defs>
-      <filter id="lens" x="-4%" y="-4%" width="108%" height="108%" color-interpolation-filters="sRGB">
-        <feImage href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAACXBIWXMAAAABAAAAAQBPJcTWAAAD/ElEQVR4nOVa2ZbbIAzFhD9uX/vnMYxAtswqFoMznbmnp2M7AaSrBaF4+/P3n5ICsG3mpTa4UErC9SbtNcJoI4Q0xmgLwUBK+AfDYazGGV5w500Fz/HPS1wPd2FwNCy0a1gGltpwLaPtBdy+4Ro+cJL4Kyp13sLCICr855Y3uLadXZtIRF6HGiTqcAp9PSfp3XdMdnAKhX+AcuEocWoI4Ox10gYXuzWCBiYBFRMMQqaPaB2gnxlpFQDprd2lkcc8GpVB0wMlkQ528h4tYIbQizLiIv34KfrqqcYhjDg8OVGApMd79B/PccGVZXbkRND87sKPvY18CZTKjlVSXnyQ/5wPcIzV4WW9ts8IPvE8Bcg9kyre121sPUXc+/7jFraDIFck0TYTe8B9BnwACApiISj9mSt8nTWdDocR3t4ytXR0Zht9TRgJnYge0I8J1PcoTgHyozDaYsCnpmHSCHuO3ZByuzxI3zUtQoW3JJxG+oF2vcdjNhcHTBDYfWg7MljKSCo6SV/dKPMKeNunncUtaVB6BHpRL/EpGNFFmBZoA25SgAcZwSrWn0/JCL6vX5+G0mfpxyKiNL+SYV56sTHQiSOOsxnG9/hIepf+W1G3gA9QrycRZREn8pu1CcbAMSmfghoBAkmZKRYcin4faZFqVdoo+iwwBbz05D8tESy8anSi6/uQdACInKfEfS98C1yJEvIm5dBvjg+40Fz8PgVcObRCkkH8Pgt8N6jcphPXbZCR9qQmLSGccLm3VSwA+wPuO64gvQntbwVUkN/s03zAhYiUKXhYgboR4IyO1YRTc8Z5YAUmGmGpAlnXnhwJMxXIFtGl1hAZIXu8bu9hcgoMl6jZgW4LRx0OI0SOREagMCgMD6CqgnrL3D3Xpzqcoo/3jMdcqFWT9IgXEXk/mmfGAJBYPEvWMGyE/78Weni90tn8VgxQJ3A6sq1Fh7g90TJV9vmYBSq/YZUYiYQoteUWNrYGwLcWxZTGVnFtR6Rn5Y4fD4N5yq3F9sZWCUstIHPl0PhPAVk8nIXqva3BztyTmEi/WKFA2Nxd31pkm8nLkZW+Ky894ELSrz2j5BOhawdArFIg3MsWWviTxdyU10Z+ZjU6uONWMTeBIj5ggdIvqn4E0y72rrlZRYEVnPHore1ae6P3sYiLhS7EnJN4/+nC0zEw/ZW7tQpcr62w/kP0o3pRHcq8KCFIAbfStOzp11fMOxHHF0LpezHZAr2toVR69hiQmfq5GEjpr3Jf3QQEKtBcUXf0RqtzZqUv0c+89Kji7+HrxsLIU9YpW0Fp922RnsdCF+JeqnP0836P/sOnIOFOZOMd2SxKE5YaJ2PEE4oW0Lt44IWVkvQt4Yv4Aivwxg7/4j5CAAAAAElFTkSuQmCC" preserveAspectRatio="none" result="map"/>
-        <feDisplacementMap in="SourceGraphic" in2="map" scale="26" xChannelSelector="R" yChannelSelector="G"/>
-      </filter>
-    </defs>
-  </svg>
-
   <main class="page">
 
     <header class="hero reveal" style="--i:0">
@@ -81,7 +64,7 @@
           <a class="pill" href="mailto:lechen.zhang@columbia.edu">Email</a>
           <!-- <a class="pill" href="data/cv.pdf">CV</a> -->
           <a class="pill" href="https://scholar.google.com/citations?user=8ETNwBsAAAAJ&amp;hl=en">Scholar</a>
-          <a class="pill" href="https://github.com/ErvinZzz">Github</a>
+          <a class="pill" href="https://github.com/ErvinZzz">GitHub</a>
           <a class="pill" href="https://www.linkedin.com/in/lechenzhang/">LinkedIn</a>
         </nav>
       </div>
@@ -109,7 +92,7 @@
           <p class="authors">
             <a href="https://muxin-zhou.github.io/">Muxin Zhou</a>*,
             <strong>Lechen Zhang</strong>*,
-            Dezhen Song
+            <span>Dezhen Song</span>
           </p>
           <p class="venue"><span class="tag"><em>Under review</em></span></p>
           <p class="pub-links">
@@ -133,10 +116,10 @@
           <a class="title" href="https://www.lechen-zhang.com/BSP/">Body Schema Policy: Body as the Vision–Action Interface for Efficient Robot Loco-Manipulation</a>
           <p class="authors">
             <strong>Lechen Zhang</strong>,
-            Chenyuan Chen,
-            Muxin Zhou,
-            Zewen He,
-            Yoshihiko Nakamura
+            <span>Chenyuan Chen</span>,
+            <span>Muxin Zhou</span>,
+            <span>Zewen He</span>,
+            <span>Yoshihiko Nakamura</span>
           </p>
           <p class="venue"><span class="tag"><em>Under review</em></span></p>
           <p class="pub-links">
@@ -343,26 +326,65 @@
     // (pixel-identical to the original GIFs).
     document.addEventListener('touchstart', function () {}, { passive: true });
 
-    // The hover previews (about 10 MB) are kept out of the initial page load:
-    // each one starts downloading as soon as the page has finished loading,
-    // or straight away if the visitor reaches its card before that.
+    // The hover previews (about 10.5 MB) are kept out of the initial page load:
+    // they download once the page has finished loading, or straight away if
+    // the visitor reaches a card before that. A preview is given to its image
+    // only while its card is hovered or focused, and taken away after it has
+    // faded out, so every hover plays it from the first frame. Until it is
+    // ready the still stays in view.
     (function () {
-      var previews = Array.prototype.slice.call(document.querySelectorAll('img[data-src]'));
-      var load = function (img) {
-        if (img.dataset.src) {
-          img.src = img.dataset.src;
-          img.removeAttribute('data-src');
-        }
-      };
-      previews.forEach(function (img) {
+      var downloads = [];
+      var touched = null;
+      document.querySelectorAll('img[data-src]').forEach(function (img) {
         var card = img.closest('.pub') || img.parentNode;
-        ['pointerenter', 'focusin', 'touchstart'].forEach(function (type) {
-          card.addEventListener(type, function () { load(img); }, { once: true, passive: true });
+        var file = null;
+        var url = null;
+        var wanted = function () {
+          return touched === card || card.matches(':hover, :focus-within');
+        };
+        var download = function () {
+          if (!file) {
+            file = fetch(img.dataset.src).then(function (r) {
+              if (!r.ok) throw new Error(r.status);
+              return r.blob();
+            });
+            file.catch(function () { file = null; });
+          }
+          return file;
+        };
+        var play = function () {
+          if (img.hasAttribute('src')) return;
+          download().then(function (blob) {
+            if (img.hasAttribute('src') || !wanted()) return;
+            url = URL.createObjectURL(blob);
+            img.src = url;
+          }, function () {
+            // No download: let the browser load it the plain way.
+            if (!img.hasAttribute('src') && wanted()) img.src = img.dataset.src;
+          });
+        };
+        var rest = function () {
+          if (touched === card && !card.matches(':hover')) touched = null;
+          if (wanted() || !img.hasAttribute('src')) return;
+          img.removeAttribute('src');
+          if (url) { URL.revokeObjectURL(url); url = null; }
+        };
+        card.addEventListener('pointerenter', play);
+        card.addEventListener('focusin', play);
+        // A tap shows the preview on phones. A touch that only scrolls the
+        // page does not, so the preview is taken away again shortly after.
+        card.addEventListener('touchstart', function () { touched = card; play(); }, { passive: true });
+        ['touchend', 'touchcancel'].forEach(function (type) {
+          card.addEventListener(type, function () { setTimeout(rest, 1000); }, { passive: true });
         });
+        img.addEventListener('transitionend', rest);
+        downloads.push(download);
       });
-      var loadAll = function () { previews.forEach(load); };
-      if (document.readyState === 'complete') loadAll();
-      else window.addEventListener('load', loadAll);
+      var all = function () {
+        downloads.forEach(function (download) { download().catch(function () {}); });
+      };
+      if (document.readyState === 'complete') all();
+      else window.addEventListener('load', all);
     })();
 
     // Specular glint that follows the pointer. Pointer events fire faster

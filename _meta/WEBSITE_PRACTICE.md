@@ -48,7 +48,7 @@ This folder starts with `_`, so GitHub Pages (Jekyll) does not publish it on the
 - **P6** Includes JSON-LD: `Person` on the homepage (with `sameAs` profile links) and `ScholarlyArticle` on paper pages (with `sameAs` → arXiv).
 - **P7** No link points back to the page it sits on, e.g. a paper title linking to the homepage.
 - **P8** Every file the page references exists.
-- **P9** Images in the initial page load total ≤ 3 MB. Hover previews use `data-src` and get their `src` from the page script once the page has loaded, or at once when their card is reached; a CSS rule keeps them hidden until then.
+- **P9** Images in the initial page load total ≤ 3 MB. Hover previews use `data-src`: the page script downloads them once the page has loaded, or at once when their card is reached, and gives an image its `src` only while its card is hovered, so every hover plays from the first frame; a CSS rule keeps them hidden until then.
 
 ### Paper project pages
 - **A1** Includes `citation_title`, one `citation_author` per author in order, `citation_publication_date` and `citation_pdf_url`. These are what Google Scholar reads; `citation_title` carries the full paper title.
