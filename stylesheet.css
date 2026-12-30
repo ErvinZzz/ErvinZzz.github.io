@@ -397,6 +397,7 @@ h2 {
 }
 
 /* A name never splits across two lines. */
+.bio a,
 .authors a,
 .authors strong,
 .authors span {
