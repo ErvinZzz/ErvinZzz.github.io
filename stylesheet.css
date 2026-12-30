@@ -344,7 +344,19 @@ h2 {
   mask-composite: add;
 }
 
-/* Specular glint that follows the pointer (position set from a tiny script). */
+/* Specular glint that follows the pointer (position set from the page
+   script). While the mouse button is down on the pane the light spreads a
+   little from the point of contact; the page script marks the press. The
+   size is a registered property so that it can grow smoothly. The light
+   stays local: flooding the pane made the glass look flat. The pane itself
+   is never scaled either: in the narrow layout that left the labels a pixel
+   lower afterwards. */
+@property --glow {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 160px;
+}
+
 .glass::after {
   content: "";
   position: absolute;
@@ -353,15 +365,25 @@ h2 {
   border-radius: inherit;
   corner-shape: inherit;
   pointer-events: none;
-  background: radial-gradient(160px circle at var(--mx, 30%) var(--my, 0%),
+  background: radial-gradient(var(--glow) circle at var(--mx, 30%) var(--my, 0%),
     var(--glint),
     transparent 62%);
   opacity: 0;
-  transition: opacity 0.5s var(--ease);
+  transition:
+    opacity 0.5s var(--ease),
+    --glow 0.6s var(--ease);
 }
 
 .glass:hover::after {
   opacity: 1;
+}
+
+.glass.pressed::after {
+  --glow: 250px;
+  opacity: 1;
+  transition:
+    opacity 0.15s var(--ease),
+    --glow 0.4s var(--ease);
 }
 
 /* With Reduce Transparency on, the reader asked for no see-through: a solid
@@ -424,6 +446,17 @@ h2 {
    controls share a single piece of glass. */
 .links {
   --rim: 12px;
+  /* The drop (see .drop): a bead of clear glass, lighter than the pane. It
+     fills the bar from edge to edge (--drop-fit, read by the page script),
+     so no rim of the pane is left around it. */
+  --drop-fit: capsule;
+  --drop-fill: linear-gradient(180deg, rgba(255, 255, 255, 0.74), rgba(255, 255, 255, 0.4));
+  --drop-edge:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.5),
+    inset 0 -8px 10px -9px rgba(var(--shade), 0.2),
+    0 1px 3px rgba(var(--shade), 0.14),
+    0 3px 9px -3px rgba(var(--shade), 0.28);
   display: inline-flex;
   gap: 2px;
   padding: 5px;
@@ -450,6 +483,48 @@ h2 {
   color: var(--link-hover);
   background: var(--control-hover);
   transform: scale(1.04);
+}
+
+/* One drop of glass per capsule of links: the profile bar here, and each
+   paper's links further down. The page script flows it from link to link
+   under the mouse pointer or the keyboard focus: the edge in front runs a
+   little ahead and the edge behind follows, so it stretches in flight and
+   settles softly. It is painted, not filtered: each capsule sets its fill
+   and its edge lines (--drop-fill and --drop-edge). The script also fades
+   it, so that it never needs a compositor layer of its own. Without the
+   script, and on touch screens, each link lights up by itself (the :hover
+   rules). */
+.drop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  width: 0;
+  height: 0;
+  border-radius: 999px;
+  pointer-events: none;
+  background: var(--drop-fill);
+  box-shadow: var(--drop-edge);
+  opacity: 0;
+}
+
+/* Where the drop fills its capsule, this frame of the capsule's own shape
+   holds it and clips it, so nothing of the drop shows outside the capsule. */
+.tube {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  border-radius: inherit;
+  corner-shape: inherit;
+  pointer-events: none;
+}
+
+/* Where there is a pointer to follow, the drop replaces the per-link fill. */
+@media (hover: hover) {
+  .links.fluid .pill:hover {
+    background: none;
+  }
 }
 
 .pill:active {
@@ -666,6 +741,21 @@ h2 {
    behind it is a flat card, so real glass would have nothing to bend, and
    Apple keeps glass out of the content layer. */
 .pub-links {
+  /* The drop (see .drop) lies in this capsule, under the links. The capsule
+     is thin, so the drop fills it from edge to edge (--drop-fit, read by
+     the page script) instead of sitting inside it: a rim left around a bead
+     in so little height reads as a second outline. Its edge lines repeat
+     the capsule's, so the outline runs on unbroken, and a soft shadow shows
+     at its ends. */
+  position: relative;
+  isolation: isolate;
+  --drop-fit: capsule;
+  --drop-fill: linear-gradient(180deg, #ffffff, #fcfdff);
+  --drop-edge:
+    inset 0 1px 0 #fff,
+    inset 0 0 0 1px rgba(20, 30, 50, 0.07),
+    0 1px 3px rgba(var(--shade), 0.16),
+    0 3px 9px -2px rgba(var(--shade), 0.26);
   display: inline-flex;
   flex-wrap: wrap;
   gap: 2px;
@@ -698,6 +788,12 @@ h2 {
 .pub-links a:hover {
   background: var(--chip-fill);
   transform: scale(1.04);
+}
+
+@media (hover: hover) {
+  .pub-links.fluid a:hover {
+    background: none;
+  }
 }
 
 .pub-links a:active {
