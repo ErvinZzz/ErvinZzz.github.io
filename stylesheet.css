@@ -179,8 +179,7 @@ body {
 /* One hue, tonal wallpaper. The shapes have defined falloffs so there is
    structure to see through the glass. Fixed to the viewport: content slides over
    it, which reads as depth, and sized to the viewport the shapes keep their
-   proportions on a tall phone page instead of stretching into stripes. Only
-   one small piece of glass is left, so its per-frame backdrop is cheap. */
+   proportions on a tall phone page instead of stretching into stripes. */
 body::before {
   content: "";
   position: fixed;
@@ -299,9 +298,12 @@ h2 {
   --rim: 24px;
   position: relative;
   isolation: isolate;
+  /* Clear glass: the wallpaper shows through the pane as it is. No backdrop
+     filter, on purpose. The wallpaper is already a soft blur, so blurring it
+     again added nothing; the saturation and brightness boost made the pane
+     lighter and flatter than the glass it sits on; and the filter only took
+     hold when the opening animation ended, so the bar lit up on every load. */
   background: var(--glass-fill);
-  -webkit-backdrop-filter: blur(11px) saturate(1.9) brightness(1.04);
-  backdrop-filter: blur(11px) saturate(1.9) brightness(1.04);
   border-radius: var(--radius);
   corner-shape: squircle;
   box-shadow:
@@ -362,23 +364,11 @@ h2 {
   opacity: 1;
 }
 
-/* Without a backdrop there is nothing to show through, and with Reduce
-   Transparency on the reader asked for none: both get a solid pane. */
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .glass {
-    background: var(--glass-solid);
-  }
-
-  .glass::before {
-    background: none;
-  }
-}
-
+/* With Reduce Transparency on, the reader asked for no see-through: a solid
+   pane. */
 @media (prefers-reduced-transparency: reduce) {
   .glass {
     background: var(--glass-solid);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
   }
 
   .glass::before {

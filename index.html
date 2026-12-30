@@ -388,8 +388,7 @@
     })();
 
     // Specular glint that follows the pointer. Pointer events fire faster
-    // than the display refreshes, and each write repaints a gradient sitting
-    // over a filtered backdrop, so coalesce to one write per frame.
+    // than the display refreshes, so coalesce to one write per frame.
     if (window.matchMedia('(hover: hover)').matches) {
       var pending = null;
       var flush = function () {
