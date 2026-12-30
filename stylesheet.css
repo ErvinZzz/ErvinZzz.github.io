@@ -795,6 +795,14 @@ h2 {
   }
 }
 
+/* Four paper links (project page, arXiv, code, dataset) still fit on one
+   line on the narrowest phones. */
+@media (max-width: 339px) {
+  .pub-links a {
+    padding: 0 8px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .reveal {
     animation: none;
