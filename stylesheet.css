@@ -495,7 +495,9 @@ h2 {
    ------------------------------------------------------------------ */
 .pub {
   display: grid;
-  grid-template-columns: 256px 1fr;
+  /* The picture is nearly as tall as the text beside it, so the space
+     above and below it stays close to the space at its side. */
+  grid-template-columns: 288px 1fr;
   gap: 24px;
   align-items: center;
   padding: 18px;
