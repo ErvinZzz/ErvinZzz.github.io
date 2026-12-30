@@ -137,17 +137,22 @@
      so their text starts on the same line as the pictures. */
   --inset: 18px;
   --radius-sm: 10px; /* concentric with --radius minus the card padding */
+  /* Cast shadows are a deep shade of the wallpaper's own blue, not a neutral
+     grey, so the cards, the portrait and the glass look lit by the same
+     light as the page. Each one is as deep as its grey version was (measured
+     in CIELAB against a render without shadows); only the colour differs. */
+  --shade: 17, 61, 126;
   --shadow:
-    0 1px 1px rgba(20, 30, 50, 0.03),
-    0 8px 24px -8px rgba(20, 30, 50, 0.1),
-    0 24px 48px -24px rgba(20, 30, 50, 0.14);
+    0 1px 1px rgba(var(--shade), 0.035),
+    0 8px 24px -8px rgba(var(--shade), 0.12),
+    0 24px 48px -24px rgba(var(--shade), 0.165);
   --shadow-hover:
-    0 1px 1px rgba(20, 30, 50, 0.03),
-    0 12px 32px -8px rgba(20, 30, 50, 0.16),
-    0 36px 64px -28px rgba(20, 30, 50, 0.24);
+    0 1px 1px rgba(var(--shade), 0.035),
+    0 12px 32px -8px rgba(var(--shade), 0.19),
+    0 36px 64px -28px rgba(var(--shade), 0.28);
   --shadow-float:
-    0 2px 4px rgba(20, 30, 50, 0.06),
-    0 12px 32px -10px rgba(20, 30, 50, 0.28);
+    0 2px 4px rgba(var(--shade), 0.07),
+    0 12px 32px -10px rgba(var(--shade), 0.33);
   --chip-pad: 11px;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --spring: cubic-bezier(0.34, 1.3, 0.64, 1);
@@ -472,8 +477,8 @@ h2 {
   isolation: isolate;
   transform: translateZ(0);
   box-shadow:
-    0 1px 2px rgba(20, 30, 50, 0.1),
-    0 22px 44px -18px rgba(20, 30, 50, 0.4);
+    0 1px 2px rgba(var(--shade), 0.12),
+    0 22px 44px -18px rgba(var(--shade), 0.47);
 }
 
 .portrait img {
@@ -534,8 +539,8 @@ h2 {
   transform: translateZ(0);
   background: var(--media-bg);
   box-shadow:
-    0 1px 2px rgba(20, 30, 50, 0.06),
-    0 8px 20px -12px rgba(20, 30, 50, 0.25);
+    0 1px 2px rgba(var(--shade), 0.07),
+    0 8px 20px -12px rgba(var(--shade), 0.29);
 }
 
 .media img {
@@ -669,8 +674,8 @@ h2 {
     inset 0 1px 0 #fff,
     inset 0 0 0 1px rgba(20, 30, 50, 0.07),
     inset 0 -8px 14px -10px rgba(28, 44, 74, 0.18),
-    0 1px 2px rgba(20, 30, 50, 0.06),
-    0 6px 14px -8px rgba(20, 30, 50, 0.22);
+    0 1px 2px rgba(var(--shade), 0.07),
+    0 6px 14px -8px rgba(var(--shade), 0.26);
 }
 
 .pub-links a {
