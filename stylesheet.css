@@ -592,6 +592,10 @@ h2 {
   font-weight: 700;
 }
 
+.authors .note {
+  color: var(--text-3);
+}
+
 .venue {
   margin-top: 8px;
   font-size: 14px;
