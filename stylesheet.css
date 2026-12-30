@@ -115,7 +115,10 @@
   --control-hover: rgba(255, 255, 255, 0.5);
 
   --radius: 28px;
-  --radius-sm: 10px; /* concentric with --radius minus the 18px card padding */
+  /* Card padding. The name, the headings and the list rows use it as well,
+     so their text starts on the same line as the pictures. */
+  --inset: 18px;
+  --radius-sm: 10px; /* concentric with --radius minus the card padding */
   --shadow:
     0 1px 1px rgba(20, 30, 50, 0.03),
     0 8px 24px -8px rgba(20, 30, 50, 0.1),
@@ -226,7 +229,7 @@ h2 {
 }
 
 .section-head {
-  padding: 22px 8px 2px;
+  padding: 22px var(--inset) 2px;
 }
 
 .section-head p {
@@ -368,7 +371,7 @@ h2 {
   grid-template-columns: 1fr auto;
   gap: 40px;
   align-items: center;
-  padding: 8px 8px 12px;
+  padding: 8px var(--inset) 12px;
 }
 
 .hero h1 {
@@ -500,7 +503,7 @@ h2 {
   grid-template-columns: 288px 1fr;
   gap: 24px;
   align-items: center;
-  padding: 18px;
+  padding: var(--inset);
 }
 
 .media {
@@ -688,7 +691,7 @@ h2 {
 .service {
   list-style: none;
   margin: 0;
-  padding: 6px 26px;
+  padding: 6px var(--inset);
 }
 
 .service li {
@@ -762,6 +765,7 @@ h2 {
 @media (max-width: 720px) {
   :root {
     --radius: 24px;
+    --inset: 14px;
   }
 
   h1 {
@@ -806,7 +810,6 @@ h2 {
   .pub {
     grid-template-columns: 1fr;
     gap: 14px;
-    padding: 14px;
   }
 
   .pub-text {
@@ -814,7 +817,7 @@ h2 {
   }
 
   .service {
-    padding: 2px 18px;
+    padding: 2px var(--inset);
   }
 }
 
