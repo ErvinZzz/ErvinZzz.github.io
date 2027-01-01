@@ -649,6 +649,34 @@ h2 {
     inset 0 0 14px -7px rgba(var(--shade), 0.3);
 }
 
+/* A play mark on the pictures that have a hover preview, so a visitor can
+   tell which cards animate. It steps aside once the preview shows. */
+.media:has(img[data-src])::before {
+  content: "";
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 1;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9.2 7.4v9.2a.6.6 0 0 0 .9.5l7.4-4.6a.6.6 0 0 0 0-1L10.1 6.9a.6.6 0 0 0-.9.5z' fill='%23384456'/%3E%3C/svg%3E") center / 18px no-repeat, rgba(255, 255, 255, 0.82);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 0 0 1px rgba(20, 30, 50, 0.08),
+    0 2px 6px rgba(var(--shade), 0.28);
+  transition:
+    opacity 0.35s var(--ease),
+    transform 0.5s var(--spring);
+}
+
+.pub:hover .media::before,
+.pub:focus-within .media::before {
+  opacity: 0;
+  transform: scale(0.8);
+}
+
 .media .alt {
   opacity: 0;
   transition: opacity 0.45s var(--ease);
