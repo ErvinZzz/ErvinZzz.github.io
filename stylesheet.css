@@ -123,7 +123,6 @@
   /* Liquid Glass: thin fill, bright rim. */
   --glass-fill: rgba(255, 255, 255, 0.16);
   --glass-rim: rgba(255, 255, 255, 0.55);
-  --glass-hi: rgba(255, 255, 255, 0.85);
   --glass-edge-a: rgba(255, 255, 255, 0.5);
   --glass-edge-b: rgba(255, 255, 255, 0.34);
   --glass-floor: rgba(28, 44, 74, 0.28);
@@ -149,9 +148,6 @@
     0 1px 1px rgba(var(--shade), 0.035),
     0 12px 32px -8px rgba(var(--shade), 0.19),
     0 36px 64px -28px rgba(var(--shade), 0.28);
-  --shadow-float:
-    0 2px 4px rgba(var(--shade), 0.07),
-    0 12px 32px -10px rgba(var(--shade), 0.33);
   --chip-pad: 11px;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --spring: cubic-bezier(0.34, 1.3, 0.64, 1);
@@ -302,14 +298,27 @@ h2 {
      again added nothing; the saturation and brightness boost made the pane
      lighter and flatter than the glass it sits on; and the filter only took
      hold when the opening animation ended, so the bar lit up on every load. */
-  background: var(--glass-fill);
+  /* Three quiet cues make the pane read as a thick piece of glass. A still,
+     soft reflection lies across its upper left (the gradient). Its edge has
+     depth: a bright lip along the top with a glow under it, and a fine dark
+     line along the bottom. And light passes through it: it gathers inside
+     the bottom edge, and the shadow underneath takes some of the page's
+     blue. Nothing here moves or changes after the page has loaded. */
+  background:
+    radial-gradient(130% 120% at 26% -35%, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0.09) 42%, rgba(255, 255, 255, 0) 64%),
+    var(--glass-fill);
   border-radius: var(--radius);
   corner-shape: squircle;
   box-shadow:
-    inset 0 1px 0 var(--glass-hi),
+    inset 0 1.5px 0.5px rgba(255, 255, 255, 0.95),
     inset 0 0 0 1px var(--glass-rim),
+    inset 0 4px 6px -4px rgba(255, 255, 255, 0.5),
+    inset 0 -1px 1px rgba(var(--shade), 0.08),
+    inset 0 -5px 8px -5px rgba(255, 255, 255, 0.5),
     inset 0 -22px 40px -26px var(--glass-floor),
-    var(--shadow-float);
+    0 2px 4px rgba(var(--shade), 0.07),
+    0 12px 26px -10px rgba(0, 92, 230, 0.18),
+    0 12px 32px -11px rgba(var(--shade), 0.27);
 }
 
 /* Rim light. A band hugging the edge is lit from the upper left and again,
@@ -767,13 +776,21 @@ h2 {
      bar's. The floor is shaded deeper and the shadow is firmer than a pane
      this small would cast, so that it stands off the white card as the
      profile bar stands off the wallpaper. */
-  background: linear-gradient(180deg, #eef1f8 0%, #e8edf5 55%, #e2e8f1 100%);
+  /* The reflection, the thick edge and the light through the glass are the
+     profile bar's (see .glass), at this capsule's size. */
+  background:
+    radial-gradient(130% 130% at 26% -40%, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0.14) 42%, rgba(255, 255, 255, 0) 64%),
+    linear-gradient(180deg, #eef1f8 0%, #e8edf5 55%, #e2e8f1 100%);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 1.5px 0.5px #fff,
     inset 0 0 0 1px rgba(255, 255, 255, 0.6),
+    inset 0 4px 5px -4px rgba(255, 255, 255, 0.55),
+    inset 0 -1px 1px rgba(var(--shade), 0.09),
+    inset 0 -4px 6px -4px rgba(255, 255, 255, 0.55),
     inset 0 -8px 10px -8px rgba(var(--shade), 0.36),
     0 1px 2px rgba(var(--shade), 0.10),
-    0 7px 15px -8px rgba(var(--shade), 0.46);
+    0 7px 14px -7px rgba(0, 92, 230, 0.2),
+    0 7px 15px -8px rgba(var(--shade), 0.38);
 }
 
 .pub-links a {
