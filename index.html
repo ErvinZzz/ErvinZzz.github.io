@@ -390,8 +390,8 @@
     // One drop of glass per capsule of links: the profile links' glass bar and
     // each paper's link capsule. The drop flows from link to link under the
     // mouse pointer or the keyboard focus. Each of its edges rides its own
-    // spring, the edge in front a little stiffer than the one behind, so the
-    // drop stretches slightly as it travels and settles softly. It forms and
+    // spring, a firm one in front and a loose one behind, so the drop
+    // stretches as it travels and settles with a small bounce. It forms and
     // fades over about a quarter of a second: anything quicker reads as a
     // flash. With Reduce Motion it simply appears where it is wanted. On the
     // glass bar the script also aims the glint at the pointer and marks a
@@ -411,6 +411,9 @@
     (function () {
       var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
       var byMouse = function (e) { return e.pointerType !== 'touch'; };
+      // The springs the drop's edges ride: a firm one for the edge in front
+      // (kf, cf), a loose one for the edge behind (kb, cb).
+      var mo = { kf: 340, cf: 23, kb: 150, cb: 14 };
 
       document.querySelectorAll('.links, .pub-links').forEach(function (bar) {
         // Light, on glass only. One write per frame, however fast the pointer
@@ -437,6 +440,7 @@
         // capsule's own shape (.tube), which clips it, so nothing of it can
         // show outside the capsule while it moves.
         var fills = getComputedStyle(bar).getPropertyValue('--drop-fit').trim() === 'capsule';
+        var boxes = new Map();  // each link's place, measured once and kept until the capsule changes size
         var grow = 0;  // how far the drop reaches past the link on every side: the capsule's padding
         var wide = 0;  // the capsule's inner width, to the fraction of a pixel
         var measure = function () {
@@ -477,7 +481,9 @@
           return a && bar.contains(a) ? a : null;
         };
         var box = function (a) {
-          var g = { l: a.offsetLeft - grow, r: a.offsetLeft + a.offsetWidth + grow, t: a.offsetTop - grow, b: a.offsetTop + a.offsetHeight + grow };
+          var g = boxes.get(a);
+          if (g) return g;
+          g = { l: a.offsetLeft - grow, r: a.offsetLeft + a.offsetWidth + grow, t: a.offsetTop - grow, b: a.offsetTop + a.offsetHeight + grow };
           if (fills) {
             // At either end of a row the drop ends where the capsule does. The
             // link's own position comes in whole pixels, which is not exact
@@ -488,17 +494,21 @@
             // drop short of the capsule's end; the tube clips the excess.
             if (!n || n.tagName !== 'A' || n.offsetTop !== a.offsetTop) g.r = wide + 0.03;
           }
+          boxes.set(a, g);
           return g;
         };
+        var last = { w: '', h: '', o: '' };
         var paint = function (g) {
           var w = s.r - s.l;
           var h = s.b - s.t;
           // A stretched bead thins: up to an eighth, in step with the stretch.
           // Liquid in a tube cannot: it keeps the tube's height.
           var thin = fills ? 0 : Math.min(0.12, Math.max(0, w / (g.r - g.l) - 1) * 0.3) * h;
-          drop.style.width = w.toFixed(2) + 'px';
-          drop.style.height = (h - thin).toFixed(2) + 'px';
-          drop.style.opacity = s.o.toFixed(3);
+          // Only what changed is written, so a frame costs as little as it can.
+          var sw = w.toFixed(2), sh = (h - thin).toFixed(2), so = s.o.toFixed(3);
+          if (sw !== last.w) drop.style.width = (last.w = sw) + 'px';
+          if (sh !== last.h) drop.style.height = (last.h = sh) + 'px';
+          if (so !== last.o) drop.style.opacity = last.o = so;
           // A plain 2D transform and a scripted fade, on purpose: nothing here
           // asks the browser for a separate layer under the labels, so their
           // text is drawn exactly as it is without the drop.
@@ -518,9 +528,8 @@
           var h = dt / n;
           then = now;
           for (var i = 0; i < n; i++) {
-            // A stiffer spring for the edge in front, a softer one behind.
-            var kl = lead < 0 ? 300 : 170, cl = lead < 0 ? 31 : 22;
-            var kr = lead > 0 ? 300 : 170, cr = lead > 0 ? 31 : 22;
+            var kl = lead < 0 ? mo.kf : mo.kb, cl = lead < 0 ? mo.cf : mo.cb;
+            var kr = lead > 0 ? mo.kf : mo.kb, cr = lead > 0 ? mo.cf : mo.cb;
             s.vl += (kl * (g.l - s.l) - cl * s.vl) * h; s.l += s.vl * h;
             s.vr += (kr * (g.r - s.r) - cr * s.vr) * h; s.r += s.vr * h;
             s.vt += (260 * (g.t - s.t) - 30 * s.vt) * h; s.t += s.vt * h;
@@ -620,6 +629,7 @@
 
         if ('ResizeObserver' in window) {
           new ResizeObserver(function () {
+            boxes.clear();
             measure();
             if (!home) return;
             var g = box(at || home);

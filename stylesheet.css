@@ -495,9 +495,9 @@ h2 {
 
 /* One drop of glass per capsule of links: the profile bar here, and each
    paper's links further down. The page script flows it from link to link
-   under the mouse pointer or the keyboard focus: the edge in front runs a
-   little ahead and the edge behind follows, so it stretches in flight and
-   settles softly. It is painted, not filtered: each capsule sets its fill
+   under the mouse pointer or the keyboard focus: the edge in front runs
+   ahead and the edge behind follows, so it stretches in flight and settles
+   with a small bounce. It is painted, not filtered: each capsule sets its fill
    and its edge lines (--drop-fill and --drop-edge). The script also fades
    it, so that it never needs a compositor layer of its own. Without the
    script, and on touch screens, each link lights up by itself (the :hover
@@ -526,6 +526,7 @@ h2 {
   border-radius: inherit;
   corner-shape: inherit;
   pointer-events: none;
+  contain: strict; /* the moving drop never makes the browser lay out anything else */
 }
 
 /* Where there is a pointer to follow, the drop replaces the per-link fill. */
